@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>芦中曲 · 主持后台</title><link rel="stylesheet" href="/style.css"><script src="/admin.js?v=deleteplayer6" defer></script><style>
+.gm-panel .gm-monitor{--gm-line:#c4a77f;--gm-brown:#6e593c;--gm-light:#f8f0de;--gm-ink:#332c22}
+.gm-monitor-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
+.gm-floors{display:grid;gap:12px;min-width:0}
+.gm-floor{border:1px solid var(--gm-line);background:#f3e8cf;padding:10px;min-width:0}
+.gm-floor-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--gm-line);padding-bottom:5px}
+.gm-roof{text-align:center;color:#826d50;font-size:12px;letter-spacing:.12em;padding:7px 0}
+.gm-rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.gm-monitor .gm-cell{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;min-width:0;min-height:68px;padding:6px;background:#eee2c9;border:1px solid var(--gm-line);color:var(--gm-ink);text-align:left;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.gm-cell-label{font-size:13px;font-weight:600}
+.gm-monitor .gm-cell small{font-size:11px;line-height:1.35;color:#776347}
+.gm-monitor .gm-cell.gm-vacant{background:#f5ebd6;color:#88785f}
+.gm-monitor .gm-cell:hover,.gm-monitor .gm-cell.gm-cell-focus{background:#e2d0ad;border-color:#8e724d}
+.gm-chips{display:flex;flex-wrap:wrap;gap:3px;width:100%;min-width:0}
+.gm-chip{display:inline-block;max-width:100%;font:12px/1.5 var(--sans);padding:2px 5px;background:#6e593c;color:#fff8e9;border-radius:2px;overflow-wrap:anywhere}
+.gm-chip.gm-chip-focus{background:#30261a;outline:1px solid #fff}
+.gm-court{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5px;margin-top:5px;padding:6px;background:#e9dbc0;border:1px solid var(--gm-line)}
+.gm-court-center,.gm-facilities{display:grid;gap:5px;min-width:0}
+.gm-facilities{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gm-court .gm-cell{background:#f7eedb;min-height:48px}
+.gm-entrance{margin-top:6px;padding:6px;text-align:center;background:#f7eedb;border:1px solid var(--gm-line);font-size:13px}
+.gm-presence{padding:10px;border:1px solid var(--gm-line);background:#f7eedb}
+.gm-presence-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.gm-presence-list button{font-size:12px;min-height:32px;padding:4px 8px}
+.gm-activity{min-width:0}
+.gm-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:end}
+.gm-filters label{font-size:12px;min-width:0}
+.gm-filters select{display:block;width:100%;min-height:40px;font-size:14px}
+.gm-filters button{grid-column:1/-1;font-size:13px}
+.gm-feed{height:clamp(280px,62vh,650px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--gm-line);background:#faf4e6;scrollbar-gutter:stable}
+.gm-event{padding:10px;border-bottom:1px solid #d7c5a6;overflow-wrap:anywhere}
+.gm-event:last-child{border-bottom:0}
+.gm-event-meta{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font:11px/1.5 var(--sans);color:#826d50}
+.gm-event-location{font:12px/1.5 var(--sans);color:#725b3c;margin:4px 0}
+.gm-event-detail{font:13px/1.65 var(--sans);white-space:pre-wrap;color:#40372b}
+.gm-empty{padding:12px}
+.gm-history{border:1px solid var(--gm-line);padding:8px;min-width:0}
+.gm-history summary{cursor:pointer;font-size:13px}
+.gm-history-feed{max-height:220px;overflow:auto}
+.gm-history-feed article{border-bottom:1px solid #d7c5a6;padding:6px 0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gm-position-table{font-size:13px;min-width:480px}
+.gm-position-table button{min-height:32px;padding:4px 7px;font-size:12px}
+@media(max-width:900px){.gm-monitor-layout{grid-template-columns:minmax(0,1fr)}.gm-feed{height:380px}}
+@media(max-width:500px){.gm-floor{padding:6px}.gm-rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.gm-monitor .gm-cell{padding:5px;min-height:62px}.gm-court{grid-template-columns:minmax(0,1fr)}.gm-court-center{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-facilities{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-feed{height:320px}.gm-event{padding:8px}.gm-monitor .gm-position-table{min-width:440px}}
+
+.gm-monitor-status{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--gm-line);background:#fbf6e9;font-size:13px}.gm-countdown{margin-left:auto}.gm-countdown strong{font-variant-numeric:tabular-nums;font-size:19px;color:#6e593c}
+.gm-monitor .gm-cell{padding:4px 5px;min-height:61px;background:#fbf7eb;border-radius:3px;gap:2px;cursor:default}.gm-monitor .gm-cell.gm-occupied{background:#fffdf5;border-color:#aa9979}.gm-monitor .gm-cell-title{display:block;text-align:left;padding:0;border:0;min-height:0;width:100%;background:transparent;line-height:1.35;white-space:normal;color:inherit}.gm-cell-title small{display:block}.gm-cell-title:hover{text-decoration:underline}.gm-cell-title:focus-visible{outline:2px solid #8e724d}.gm-monitor .gm-cell-title .gm-cell-label{font-size:12px}
+.gm-chips{gap:5px;flex-direction:column;align-items:flex-start}.gm-monitor .gm-marker{display:flex;align-items:center;gap:5px;text-align:left;min-width:0;max-width:100%;min-height:0;padding:1px 0;border:0;background:transparent;line-height:1.2;border-radius:20px}.gm-monitor .gm-marker:hover{background:#e9deca}.gm-circle{display:inline-grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border-radius:50%;background:var(--person-color);color:#fff;font:700 10px/1.1 var(--sans);letter-spacing:-.06em;white-space:nowrap;border:2px solid #fffdf5;outline:1px solid var(--person-color);box-shadow:0 1px 2px #49361e26}.gm-marker-action{font:11px/1.3 var(--sans);color:#65583f;min-width:0;overflow-wrap:anywhere;white-space:normal}.gm-marker-focus .gm-circle{outline:2px solid #352d24;outline-offset:2px}.gm-marker-dim{opacity:.38}.gm-marker:focus-visible{outline:2px solid #96784b}.gm-monitor .gm-presence-list .gm-marker{background:#f4ebd9;border:1px solid #d8c9ae;padding:4px 7px 4px 4px;border-radius:5px}.gm-monitor .gm-presence-list .gm-circle{width:32px;height:32px;flex-basis:32px;font-size:9px}
+.gm-event{display:grid;grid-template-columns:39px minmax(0,1fr);gap:9px;align-items:start}.gm-event-content{min-width:0}.gm-event .gm-circle{margin-top:3px}.gm-event-detail{margin:4px 0 0}.gm-floor{border-radius:5px}.gm-court{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}.gm-facilities{grid-template-columns:repeat(3,minmax(0,1fr))}.gm-floor-two .gm-facilities{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-court .gm-cell{min-height:63px}.gm-monitor-layout{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+@media(max-width:900px){.gm-monitor-layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:500px){.gm-court{grid-template-columns:minmax(0,1fr)}.gm-facilities{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-marker-action{font-size:10px}.gm-countdown{margin-left:0}.gm-monitor-status{gap:7px}.gm-circle{width:35px;height:35px;flex-basis:35px;font-size:9px}.gm-event{grid-template-columns:35px minmax(0,1fr)}}
+
+.gm-panel button.gm-danger{color:#923e30;border-color:#b97a69;background:#fff6ec}.gm-panel button.gm-danger:hover:not(:disabled){background:#f4ded0}.gm-remove{border-top:1px solid #c4a77f;padding-top:12px;display:grid;gap:8px;justify-items:start}
+</style></head><body class="game-ui"><div class="wrap gm-panel"><header class="mast"><div><strong>芦中曲</strong> <span>主持后台 · 非玩家入口</span></div><div class="actions" id="gmTop"></div></header><main id="gmApp"></main><footer class="footer">郑氏逆旅 · 主持人专用</footer></div><div class="toast" id="toast" role="status"></div></body></html>
