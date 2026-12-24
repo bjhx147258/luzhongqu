@@ -1139,10 +1139,10 @@ const initialData={
     },
     "confession": {
       "id": "confession",
-      "title": "认罪书",
+      "title": "认罪书 · 韩朔的冤屈",
       "kind": "物证线索",
-      "text": "而陆平曾为这件事说过一次谎。\n他向人指认韩朔私吞军资、勾结盗匪，还曾出卖寻藏之人的行踪。\n其实韩朔并没有做过这些事。\n陆平如此作证，一来是受了那伙寻宝豪客的威逼，二来也是为了保住自己的性命。",
-      "source": "陆平油布包 · 原稿对认罪书内容的说明",
+      "text": "其实韩朔并没有做过这些事。\n他想请郑白头作证，把韩朔的冤屈说清楚。",
+      "source": "陆平油布包 · 原稿相关短摘（非文书逐字全文）",
       "people": [
         "陆平",
         "韩朔"
@@ -1153,7 +1153,7 @@ const initialData={
       "id": "ledger",
       "title": "军资账册抄页",
       "kind": "物证线索",
-      "text": "死者名叫陆平，年近六旬，早年曾在安西军中充任传令卒，后来又替军中抄录粮草、往来文书。他认识郑白头。当年安西孤悬绝域，军中确实积存过一批金帛。但随着援兵不至，粮草渐绝，这些钱财早已陆续用来购粮、救治伤兵、赈济城中百姓。\n他知道军库中的钱早已用尽，也知道当年负责保管军资文书的人是谁。\n那人姓韩，名朔。\n韩朔原是安西旧军中的一名文书。后来军中离散，他留在西域，以采药和替商旅引路为生。",
+      "text": "当年安西孤悬绝域，军中确实积存过一批金帛。但随着援兵不至，粮草渐绝，这些钱财早已陆续用来购粮、救治伤兵、赈济城中百姓。",
       "source": "陆平油布包 · 原稿对军资账册内容的说明",
       "people": [
         "陆平",
@@ -1166,7 +1166,7 @@ const initialData={
       "id": "cloth",
       "title": "染血旧布",
       "kind": "物证线索",
-      "text": "染血旧布",
+      "text": "染血旧布\n韩照暂住处的水盆旁有擦拭兵刃的痕迹",
       "source": "客房 · 原稿特殊掉落",
       "people": [
         "韩照"
@@ -1177,7 +1177,7 @@ const initialData={
       "id": "letter",
       "title": "顾横秋亲笔信",
       "kind": "物证线索",
-      "text": "信中既说明韩朔当年的遭遇，也承认自己杀人的过失。",
+      "text": "信中既说明韩朔当年的遭遇，也承认自己杀人的过失。\n韩朔原是安西旧军中的一名文书。后来军中离散，他留在西域，以采药和替商旅引路为生。\n正是此人，后来死在顾横秋剑下。",
       "source": "顾横秋亲笔信 · 原稿内容摘要（非信件逐字原文）",
       "people": [
         "顾横秋",
@@ -1203,7 +1203,7 @@ const initialData={
       "id": "weatherproof",
       "title": "陆平之死",
       "kind": "剧情线索",
-      "text": "只是陆平已经老了。\n那日他沿着荒废多年的旧军驿路赶往安西，途中忽逢风雪。旧伤发作，脚程渐慢，终究倒在距离城中不远的雪地里。\n等商旅发现他时，人已冻僵。\n陆平确实死于饥寒，并没有受到谋害。",
+      "text": "只是陆平已经老了。\n那日他沿着荒废多年的旧军驿路赶往安西，途中忽逢风雪。旧伤发作，脚程渐慢，终究倒在距离城中不远的雪地里。\n等商旅发现他时，人已冻僵。",
       "source": "核对驿路及商旅 · 管理底稿原文摘录",
       "people": [
         "陆平"
@@ -1323,7 +1323,7 @@ const initialData={
       "id": "eaves-east",
       "title": "东厢隔门所闻",
       "kind": "人物线索",
-      "text": "“我父亲当年当真私吞过军资？”\n“没有。”",
+      "text": "“我父亲当年当真私吞过军资？”",
       "source": "雪夜 · 原文谈话片段",
       "people": [],
       "stage": 0
@@ -1342,9 +1342,9 @@ const initialData={
     },
     "han-departure": {
       "id": "han-departure",
-      "title": "东厢门外 · 亲见",
+      "title": "东厢门外 · 亲见韩照",
       "kind": "行踪线索",
-      "text": "韩照仓促离开东厢。",
+      "text": "仓促离开东厢。",
       "source": "雪夜 · 原稿既定行踪（亲见）",
       "people": [
         "韩照"
@@ -1359,6 +1359,281 @@ const initialData={
       "people": [
         "韩照"
       ]
+    },
+    "rd-hall-2": {
+      "id": "rd-hall-2",
+      "title": "师徒",
+      "kind": "人物线索",
+      "text": "“这是劣徒韩照，跟随顾某习剑已有多年。往后行走江湖，还请诸位多多照拂。”",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "韩照"
+      ],
+      "stage": 0
+    },
+    "rd-hall-3": {
+      "id": "rd-hall-3",
+      "title": "酒客所问",
+      "kind": "人物线索",
+      "text": "先前与人争论的酒客端起酒碗，忽然道：“顾大侠，我听说你当年在河西杀过不少人。”\n顾横秋道：“确有此事。”\n“听说其中也有杀错的。”\n堂中顿时安静了几分。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "苏摩"
+      ],
+      "stage": 0
+    },
+    "rd-hall-4": {
+      "id": "rd-hall-4",
+      "title": "旧军的账",
+      "kind": "剧情线索",
+      "text": "看到一半，他忽然抬头问郑白头：“郑老，当年的账册，可还在么？”\n郑白头道：“你要找的是什么账？”\n顾横秋道：“旧军的账。”\n郑白头道：“军中的账多了。人命也是账，钱粮也是账。不知顾先生要算哪一笔？”\n顾横秋沉默良久。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "郑白头",
+        "顾横秋"
+      ],
+      "stage": 0
+    },
+    "rd-hall-5": {
+      "id": "rd-hall-5",
+      "title": "离席之前",
+      "kind": "剧情线索",
+      "text": "他将文书仔细折好，放回死者遗物之中，起身向众人告罪，独自往东厢去了。\n韩照见师父神色有异，连忙跟了出去。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "韩照"
+      ],
+      "stage": 0
+    },
+    "rd-porch-2": {
+      "id": "rd-porch-2",
+      "title": "商旅所见",
+      "kind": "人物线索",
+      "text": "一个商旅道：“掌柜的，此人倒在城外道旁，眼看大雪就要埋了他。咱们总不能让他在外头喂狼。”",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [],
+      "stage": 0
+    },
+    "rd-porch-3": {
+      "id": "rd-porch-3",
+      "title": "死者外观",
+      "kind": "人物线索",
+      "text": "那人浑身僵硬，衣衫破旧，须发间结满冰霜，显然已经死去多时。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [],
+      "stage": 0
+    },
+    "rd-porch-4": {
+      "id": "rd-porch-4",
+      "title": "顾横秋辨认死者",
+      "kind": "剧情线索",
+      "text": "他走到尸首旁，俯下身去，拨开死者面上的乱发，又仔细看了看那块腰牌。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "郑白头"
+      ],
+      "stage": 0
+    },
+    "rd-porch-5": {
+      "id": "rd-porch-5",
+      "title": "二十年前",
+      "kind": "剧情线索",
+      "text": "顾横秋道：“因为此人本不该在这里。”\n“他该在何处？”\n“坟里。”\n那人愣了一愣。\n顾横秋接着道：“二十年前，他便该已经死了。”",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "郑白头"
+      ],
+      "stage": 0
+    },
+    "rd-yard-2": {
+      "id": "rd-yard-2",
+      "title": "风雪",
+      "kind": "剧情线索",
+      "text": "起初雪势不大，酒堂中的人也未放在心上。后来风声渐紧，窗纸被吹得簌簌作响，偶尔有人推门进来，便有大片雪花随着寒风卷入屋内。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "安九郎"
+      ],
+      "stage": 0
+    },
+    "rd-yard-3": {
+      "id": "rd-yard-3",
+      "title": "城外道路",
+      "kind": "剧情线索",
+      "text": "只是笑归笑，城外道路确实已经被大雪封住。今夜莫说出城，便是走到城门口，只怕也不容易。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "安九郎"
+      ],
+      "stage": 0
+    },
+    "rd-yard-4": {
+      "id": "rd-yard-4",
+      "title": "探路伙计",
+      "kind": "剧情线索",
+      "text": "伙计道：“路没了。”\n“什么叫路没了？”\n“全叫雪埋了。”\n“绕过去不成么？”\n“掌柜的，小的连东南西北都分不清，怎么绕？”",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "安九郎"
+      ],
+      "stage": 0
+    },
+    "rd-yard-5": {
+      "id": "rd-yard-5",
+      "title": "足迹",
+      "kind": "剧情线索",
+      "text": "伙计道：“小的沿着自己的脚印往回走。”\n安九郎松了口气。\n伙计又道：“只是走到后来，连脚印也没了。”",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "安九郎"
+      ],
+      "stage": 0
+    },
+    "rd-east-2": {
+      "id": "rd-east-2",
+      "title": "东厢异响",
+      "kind": "剧情线索",
+      "text": "半夜，东厢忽然传来一声异响。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "韩朔"
+      ],
+      "stage": 1
+    },
+    "rd-east-3": {
+      "id": "rd-east-3",
+      "title": "未出鞘的佩剑",
+      "kind": "物证线索",
+      "text": "他的佩剑仍在鞘中。一个成名二十年的河西剑客，竟然至死没有拔剑。",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "郑白头"
+      ],
+      "stage": 1
+    },
+    "rd-east-4": {
+      "id": "rd-east-4",
+      "title": "胸口剑伤",
+      "kind": "剧情线索",
+      "text": "等众人赶到时，顾横秋已经倒在地上。他的胸口有一道剑伤。可奇怪的是——",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "韩朔"
+      ],
+      "stage": 1
+    },
+    "rd-east-5": {
+      "id": "rd-east-5",
+      "title": "郑白头所问",
+      "kind": "物证线索",
+      "text": "郑白头看过以后，只问了一句话：“顾横秋的剑，当真是他自己不肯拔的么？”",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "顾横秋",
+        "郑白头"
+      ],
+      "stage": 1
+    },
+    "rd-rooms-2": {
+      "id": "rd-rooms-2",
+      "title": "水盆旁的痕迹",
+      "kind": "剧情线索",
+      "text": "韩照暂住处的水盆旁有擦拭兵刃的痕迹",
+      "source": "RD6 · 原文见闻摘录",
+      "people": [
+        "韩照"
+      ],
+      "stage": 1
+    },
+    "old-accusation": {
+      "id": "old-accusation",
+      "title": "旧案中的指控",
+      "kind": "物证线索",
+      "text": "他向人指认韩朔私吞军资、勾结盗匪，还曾出卖寻藏之人的行踪。",
+      "source": "旧案原稿摘录（非新增实物）",
+      "people": [
+        "陆平",
+        "韩朔"
+      ],
+      "stage": 0
+    },
+    "old-name": {
+      "id": "old-name",
+      "title": "韩朔其人",
+      "kind": "物证线索",
+      "text": "那人姓韩，名朔。\n韩朔原是安西旧军中的一名文书。后来军中离散，他留在西域，以采药和替商旅引路为生。",
+      "source": "旧案原稿摘录（非新增实物）",
+      "people": [
+        "韩朔"
+      ],
+      "stage": 0
+    },
+    "old-funds": {
+      "id": "old-funds",
+      "title": "旧军军资去向",
+      "kind": "物证线索",
+      "text": "当年安西孤悬绝域，军中确实积存过一批金帛。但随着援兵不至，粮草渐绝，这些钱财早已陆续用来购粮、救治伤兵、赈济城中百姓。",
+      "source": "旧军军资记载 · 原稿摘录（非账册实物）",
+      "people": [
+        "郑白头",
+        "韩朔"
+      ],
+      "stage": 0
+    },
+    "old-killing": {
+      "id": "old-killing",
+      "title": "顾横秋与韩朔",
+      "kind": "物证线索",
+      "text": "韩朔原是安西旧军中的一名文书。后来军中离散，他留在西域，以采药和替商旅引路为生。\n正是此人，后来死在顾横秋剑下。",
+      "source": "旧案原稿摘录（非新增实物）",
+      "people": [
+        "顾横秋",
+        "韩朔"
+      ],
+      "stage": 0
+    },
+    "kinship": {
+      "id": "kinship",
+      "title": "韩照的身世",
+      "kind": "物证线索",
+      "text": "而韩朔留下了一个尚在襁褓的儿子。\n其妻早亡，孩子无人照料。\n顾横秋最终将孩子带走，收作弟子。\n这个孩子，就是韩照。",
+      "source": "旧案原稿摘录（非新增实物）",
+      "people": [
+        "韩照",
+        "韩朔",
+        "顾横秋"
+      ],
+      "stage": 0
+    },
+    "lu-return": {
+      "id": "lu-return",
+      "title": "陆平重返安西",
+      "kind": "物证线索",
+      "text": "近来横刀「不归」重现安西，旧军库的传闻又一次引来许多江湖人物。陆平听说有人已经寻得旧军舆图，正在打听当年的军资去向。\n他知道，倘若有人真的找到旧库，看见里面的支用账册，那桩旧案便迟早会重新被人提起。",
+      "source": "旧案原稿摘录（非新增实物）",
+      "people": [
+        "陆平"
+      ],
+      "stage": 0
+    },
+    "lu-road": {
+      "id": "lu-road",
+      "title": "陆平的返程",
+      "kind": "物证线索",
+      "text": "只是陆平已经老了。\n那日他沿着荒废多年的旧军驿路赶往安西，途中忽逢风雪。旧伤发作，脚程渐慢，终究倒在距离城中不远的雪地里。\n等商旅发现他时，人已冻僵。",
+      "source": "旧案原稿摘录（非新增实物）",
+      "people": [
+        "陆平"
+      ],
+      "stage": 0
     }
   },
   "recipes": [
@@ -1875,6 +2150,7 @@ const initialData={
     "milkAttempts": 3,
     "participationCoins": 50,
     "participationDice": 5,
+    "verdictSwordDice": 10,
     "arenaPrizes": [
       {
         "coins": 120,
@@ -1892,6 +2168,64 @@ const initialData={
         "bonus": 1
       }
     ],
+    "dropTextVersion": 3,
+    "dropDetails": {
+      "遗落短匕": {
+        "kind": "普通兵刃",
+        "description": "武力＋0。可保留、赠送或用于行戏。无附带线索。"
+      },
+      "旧赌契": {
+        "kind": "普通剧情文书",
+        "description": "记有旧日赌债，普通文书。 不增加武力，无命案线索。"
+      },
+      "旧军腰牌": {
+        "kind": "剧情物证／后续探索凭证",
+        "description": "可沿用既有安西旧军库探索条件。 可向郑白头问证。不增加武力。"
+      },
+      "陆平油布包": {
+        "kind": "剧情物证",
+        "description": "内含认罪书及军资账册抄页，两份文书合并视作一件实物。取得时发放韩朔冤屈的原稿短摘；交涉时持有人可查账册。军资去向也可独立问证，不需要持有油布包。不增加武力。",
+        "host": "原稿未提供两份文书逐字全文。只发放相关原文短摘，不直接给出完整旧案。"
+      },
+      "破旧防身短刀": {
+        "kind": "普通兵刃",
+        "description": "武力＋0。可保留、赠送或用于行戏。无附带线索。"
+      },
+      "旧弯刀": {
+        "kind": "普通兵刃",
+        "description": "武力＋0。可保留、赠送或用于行戏。无附带线索。"
+      },
+      "旧驿路木牌": {
+        "kind": "普通剧情道具",
+        "description": "可保留、赠送或用于行戏。不增加武力，暂无其他已设定用途。",
+        "host": "原稿「驿路木牌：」留白，不另设机缘。"
+      },
+      "剑术手札": {
+        "kind": "普通剧情文书",
+        "description": "记载顾横秋个人练剑心得，可以保留、赠送、交易或用于角色行戏，不属于「破阵十三式」残篇，也不直接授予新武学。 不增加武力，无命案线索。"
+      },
+      "染血旧布": {
+        "kind": "剧情物证",
+        "description": "不增加武力。相关见闻已收入案卷。",
+        "host": "染血旧布： 韩照行凶后擦拭长剑所用，能够联系其人与命案，但不能单独证明杀人经过。"
+      },
+      "普通短剑": {
+        "kind": "普通兵刃",
+        "description": "武力＋0。可保留、赠送或用于行戏。无附带线索。"
+      },
+      "旧弓与箭袋": {
+        "kind": "普通兵刃",
+        "description": "武力＋0。可保留、赠送或用于行戏。不自动习得箭术，无附带线索。"
+      },
+      "普通长刀": {
+        "kind": "普通兵刃",
+        "description": "武力＋0。与会武彩头的普通长刀（武力＋2）不同。无附带线索。"
+      },
+      "草药包": {
+        "kind": "普通剧情道具",
+        "description": "普通行旅药材，可交易、保留或用于合理行戏，不等同于三生散，也不能替代此前已经设定的西域药引。 不自动疗伤或增加武力，无命案线索。"
+      }
+    },
     "pools": {
       "hall": [
         [
@@ -1911,8 +2245,7 @@ const initialData={
         ],
         [
           "陆平油布包",
-          "confession",
-          "ledger"
+          "confession"
         ],
         [
           "破旧防身短刀"
@@ -1930,9 +2263,6 @@ const initialData={
         ]
       ],
       "east": [
-        [
-          "顾横秋佩剑"
-        ],
         [
           50
         ],
@@ -1976,29 +2306,93 @@ const initialData={
         "hall",
         "cloth",
         "rooms",
-        "han-sword"
+        "han-sword",
+        "rd-hall-5",
+        "rd-rooms-2",
+        "kinship"
       ],
       [
         "letter",
         "confession",
         "ledger",
+        "old-accusation",
+        "old-funds",
+        "old-killing",
+        "kinship",
         "eaves-east"
       ],
       [
         "sword",
         "teacher",
-        "east"
+        "east",
+        "kinship",
+        "old-killing",
+        "letter"
       ],
       [
         "confession",
         "ledger",
         "identity",
         "traveller",
-        "porch"
+        "porch",
+        "lu-return",
+        "lu-road",
+        "old-accusation",
+        "old-funds"
       ]
-    ]
+    ],
+    "rdClues": {
+      "hall": {
+        "2": "old-accusation",
+        "3": "old-name",
+        "4": "old-funds",
+        "5": "old-killing"
+      },
+      "porch": {
+        "2": "identity",
+        "3": "lu-return",
+        "4": "old-accusation",
+        "5": "lu-road"
+      },
+      "yard": {
+        "2": "lu-road",
+        "3": "lu-return"
+      },
+      "east": {
+        "2": "old-name",
+        "3": "old-killing"
+      },
+      "rooms": {
+        "2": "kinship"
+      },
+      "store": {}
+    }
   }
 };
+
+
+function dropDescription(data,name){
+ const d=data.settings.dropDetails?.[name]||initialData.settings.dropDetails?.[name]||{};
+ return {kind:d.kind||'普通物件',description:d.description||'无额外已设定效果。',host:d.host||''};
+}
+function dropPresentation(data,entry){
+ const name=entry[0],money=typeof name==='number';
+ const ids=money?[]:[...new Set(entry.slice(1))];
+ const clues=ids.map(id=>data.clues[id]).filter(Boolean);
+ const d=money?{kind:'钱财',description:'行资＋'+name+'文，不占行囊。',host:''}:dropDescription(data,name);
+ const summary=money?'获得'+name+'文':'获得：'+name+'×1 · 已收入行囊';
+ const description=d.description;
+ const text=[summary,'【'+d.kind+'】'+description,clues.length?'【线索已收入案卷】\n'+clues.map(c=>'【'+c.title+'】\n'+c.text).join('\n\n'):''].filter(Boolean).join('\n\n');
+ return {name,kind:d.kind,description,host:d.host,summary,ids,clues,text};
+}
+function dropReference(data,state){
+ const sites=['hall','porch','yard','east','rooms','store'];
+ return sites.flatMap((place,i)=>(data.settings.pools[place]||[]).map((entry,index)=>{
+  const d=dropPresentation(data,entry);
+  const label=typeof entry[0]==='number'?(place==='east'?'顾横秋钱袋':place==='rooms'?'散钱':'钱袋')+'·'+entry[0]+'文':entry[0]+'×1';
+  return {...d,place,round:i<3?1:2,index:index+1,label,claimed:(state?.pool?.[place]||0)>index};
+ }));
+}
 
 function createEngine(__data,__roll,__output,document,window,innerWidth,confirm){
 const D=__data, $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2023,6 +2417,22 @@ function log(p,t){p.journal.unshift({t,stage:S.stage})}
 function card(id){return D.clues[id]||S.cards[id]}
 function learn(p,id,source){if(!card(id)||p.notes[id])return false;p.notes[id]={source:source||card(id).source,stage:S.stage};return true}
 function addCard(p,id,title,kind,text,source,people=[],meta={}){if(!S.cards[id])S.cards[id]={id,title,kind,text,source,people,...meta};learn(p,id,source);return id}
+function learnDrop(p,id,source){
+ if(!card(id))return false;
+ if(p.notes[id]){
+  if(/共同导入|第二轮导入|旧版共同原文/.test(p.notes[id].source||'')||p.notes[id].source===card(id).source)p.notes[id].source=source;
+  return false;
+ }
+ return learn(p,id,source);
+}
+function itemClueText(p,i){
+ return (i.cards||[]).filter(id=>p.notes[id]&&card(id)).map(id=>'【'+card(id).title+'】\n'+card(id).text).join('\n\n');
+}
+function acquiredItemText(p,i){
+ const d=i.source==='原稿特殊掉落'?dropDescription(D,i.name):null;
+ const c=itemClueText(p,i);
+ return ['获得：'+i.name+'×1 · 已收入行囊',d?'【'+d.kind+'】'+d.description:'',c?'【线索已收入案卷】\n'+c:''].filter(Boolean).join('\n\n');
+}
 function itemBy(id){return S.items[id]}
 function held(p){return Object.values(S.items).filter(i=>i.holder===p.id&&i.loc==='carry')}
 function roomItems(id){return Object.values(S.items).filter(i=>i.loc==='room:'+id)}
@@ -2039,7 +2449,7 @@ function claimItem(p,i,where){
  if(!canTake(p,i)||i.loc!==where)throw Error('物件已不在此处，或仍属房内私人物件。');
  const id=null;
  i.holder=p.id;i.custodian=p.id;i.loc='carry';
- (i.cards||[]).forEach(c=>learn(p,c,'取得原件：'+i.name));
+ (i.cards||[]).forEach(c=>learnDrop(p,c,'取得原件：'+i.name));
  log(p,'取得 '+i.name+' · '+placeName(where));return id;
 }
 function start(ids){
@@ -2069,13 +2479,12 @@ function choose(p,k){if(!activeSearch()||!phaseSites().includes(k)||p.picks[phas
 function rollExplore(p){
  let ph=phase(),k=p.picks[ph];if(!activeSearch()||!k||k==='rest'||p.rolled[ph])throw Error('本轮不能重复掷骰。');
  if(!humans().every(q=>q.picks[ph]))throw Error('等所有实际席位登记去处。');
- arrive(p,k);learn(p,k);if(k==='porch'){learn(p,'traveller');learn(p,'badge')}if(k==='east')learn(p,'sword');
+ arrive(p,k);learn(p,k);if(k==='porch')learn(p,'traveller');
  let face=rnd(6),summary='无额外财物';
  if(face===4||face===5){let n=face===4?10:20;p.coins+=n;summary=n+'文'}
  if(face===6){let index=S.pool[k]||0,entry=pools[k]?.[index];if(entry)S.pool[k]=index+1;
   if(!entry){p.coins+=20;summary='20文（当地特殊物品已取尽）'}
   else if(typeof entry[0]==='number'){p.coins+=entry[0];summary=entry[0]+'文'}
-  else if(entry[0]==='顾横秋佩剑'){summary='顾横秋佩剑 · 郑白头暂管';learn(p,'sword')}
   else {let i=addItem(entry[0],null,'carry',{source:'原稿特殊掉落',cards:entry.slice(1)});i.holder=p.id;seenItem(p,i,k);entry.slice(1).forEach(id=>learn(p,id,'取得原件：'+i.name));summary=i.name;}
  }
  p.rolled[ph]={face,summary};S.rollOrder.push({name:p.name,phase:ph,place:k,face,summary});log(p,`${placeName(k)} · RD6 ${face} · ${summary}`);return `RD6 ${face} · ${summary}`;
@@ -2089,7 +2498,7 @@ function advance(){
  if(S.stage>=6)throw Error('已到呈断阶段。');
  S.stage++;
  if(activeSearch())botRound();
- if(S.stage===3){for(const p of all()){learn(p,'uncertain');learn(p,'sword','第二轮导入 · 原文');}chapter=8;tab='story'}
+ if(S.stage===3){for(const p of all()){learn(p,'uncertain');}chapter=8;tab='story'}
  else if(S.stage===6){chapter=9;tab='story'}
  else if(activeSearch()){tab='map';target='hall'}
  else {tab='notes';noteId=null}
@@ -2120,16 +2529,27 @@ function npcPresent(n,p){
  if(n==='伙计')return k==='porch'||(S.stage>=3&&k==='rooms');
  return false;
 }
-function talkTopics(n,p){
+function storyBag(i){return i?.name==='陆平油布包'&&i.source==='原稿特殊掉落'&&(i.cards||[]).includes('confession')}
+ function availableBag(){return Object.values(S.items).some(i=>storyBag(i)&&(i.holder?Boolean(S.players[i.holder]&&!S.players[i.holder].bot):i.loc.startsWith('room:')?Boolean(S.players[i.loc.slice(5)]&&!S.players[i.loc.slice(5)].bot):false))}
+ function knowsActive(id){return humans().some(q=>q.registered&&q.notes[id])}
+ const publicInquiry=['old-accusation','old-funds','old-name','old-killing','identity','lu-return','lu-road'];
+ function talkTopics(n,p){
+  const unclaimedBag=S.stage>=5&&!availableBag()&&!knowsActive('confession');
  const topics={
- '郑白头':[['oldaccount','旧军的账'],['bar','落门闩'],['identity','辨认旧军腰牌']],
+ '郑白头':[['old-accusation','打听旧案中的指控'],['old-funds','问旧军军资去向'],['old-name','打听韩朔'],['identity','辨认旧军腰牌'],...(S.stage>=5?[['old-killing','追问顾横秋与韩朔']]:[]),...(unclaimedBag?[['confession','请求查阅无人保管的认罪书']]:[])],
  '安九郎':[['road','城外道路'],['bar','落门闩']],
- '韩照':[['letter','请求出示亲笔信'],['han-sword','请求查验长剑']],
+ '韩照':[['kinship','询问身世'],['letter','请求出示亲笔信'],['han-sword','请求查验长剑']],
  '苏摩':[['rumour','三生散与顾横秋']],
- '商旅':[['traveller','发现死者的经过']],
+ '商旅':[['lu-road','查问死者返程'],['lu-return','查问死者来意']],
  '伙计':[['road','探路']]
  };
- return (topics[n]||[]).filter(([id])=>id==='identity'?Boolean(p.notes.badge):['letter','han-sword'].includes(id)?S.stage>=5:Boolean(card(id)));
+ return (topics[n]||[]).filter(([id])=>{
+   if(!card(id)||p.notes[id])return false;
+   if(id==='identity'&&!p.notes.badge&&!p.notes.porch)return false;
+   if(['letter','han-sword','kinship','confession'].includes(id))return S.stage>=5&&!S.settled;
+   if(publicInquiry.includes(id)&&[2,5,6].includes(S.stage))return !S.settled&&!knowsActive(id);
+   return true;
+  });
 }
 function npcReply(p,n,topic,said,proof){
  if(!npcPresent(n,p))throw Error('此人不在你所在之处。请到相应地点问证。');
@@ -2146,7 +2566,7 @@ function npcReply(p,n,topic,said,proof){
  if(topic==='admission')allow=S.stage>=3&&p.notes.letter&&seen.has('letter')&&([...seen].some(x=>['cloth','rooms','d-trace'].includes(x)));
  if(n==='顾横秋'&&S.stage>=3)allow=false;
  if(!allow){p.history.unshift({type:'交谈',n,said,proof,text:'未取得新的原文见闻。'});return '未取得新的原文见闻。已记下本次发言及出示内容。'}
- let c=card(topic);learn(p,topic,n+' · 问证');if(topic==='confession')learn(p,'ledger','查阅陆平遗物 · 原文摘录');p.history.unshift({type:'交谈',n,said,proof,text:c.text});noteId=topic;return c.text;
+ return quickNPC(p,n,topic);
 }
 function playerRequest(p,to,said,proof,topic){
  let q=S.players[to];if(!q||q.id===p.id||q.bot)throw Error('该住客未入席。');
@@ -2159,13 +2579,14 @@ function answerRequest(p,id,mode,value){
  if(S.settled)throw Error('本折已结案。');
  let e=S.inbox.find(x=>x.id===Number(id)&&x.to===p.id&&x.status==='待答');if(!e||p.bot)throw Error('此邀约已处理。');
  let q=S.players[e.from];e.read=true;
- if(mode!=='accept'){e.status='已拒绝';return;}
+  if(mode==='accept'&&(!q||q.bot||!q.registered))throw Error('发起者已停用或未登记，此邀约不可接受。');
+  if(mode!=='accept'){e.status='已拒绝';return;}
  if(e.challenge){let t=arena(q,p.id,e.challenge,true);e.status='已接受';notify(t);return;}
  if(e.topic==='visit'){e.status='同意拜访';return;}
  if(e.topic==='gift'){
   let i=itemBy(e.item);if(!i||i.holder!==q.id||q.place!==p.place)throw Error('物件或双方位置已变更，须重新赠送。');
   i.holder=p.id;i.custodian=p.id;i.loc='carry';if(q.weapon===i.id)q.weapon=null;
-  (i.cards||[]).forEach(c=>learn(p,c,'由 '+q.name+' 赠送'));e.status='已收下';log(p,'收到 '+i.name);return;
+  (i.cards||[]).forEach(c=>learnDrop(p,c,'由 '+q.name+' 赠送'));e.status='已收下';e.said=acquiredItemText(p,i);log(p,e.said);return;
  }
  throw Error('此消息无需判定。');
 }
@@ -2173,7 +2594,9 @@ function arena(p,to,mode,accepted=false){
  let q=S.players[to];if(!q||q.id===p.id||q.bot||p.bot)throw Error('请选择已入席的对手。');
  if(!Number.isInteger(p.base)||!Number.isInteger(q.base))throw Error('双方须先登记第一折已有的固定武力。');
  if(S.stage>=6)throw Error('会武已结束。');
- if(!q.bot&&!accepted){S.inbox.push({id:++S.seq,from:p.id,to:q.id,said:mode==='formal'?'邀约正式比武':'邀约切磋',status:'待答',challenge:mode,read:false});return '邀约已递出，等对方接受。'}
+ if(!q.bot&&!accepted){
+   if(S.inbox.some(e=>e.challenge&&e.status==='待答'&&((e.from===p.id&&e.to===q.id)||(e.from===q.id&&e.to===p.id))))throw Error('双方已有待答比武邀约，请先处理。');
+   S.inbox.push({id:++S.seq,from:p.id,to:q.id,said:mode==='formal'?'邀约正式比武':'邀约切磋',status:'待答',challenge:mode,read:false});return '邀约已递出，等对方接受。'}
  if(activeSearch()){requireTime(p);requireTime(q)}
  arrive(p,'arena');arrive(q,'arena');
  let day=phase(),past=S.arena.filter(x=>x.day===day&&x.formal),count=x=>past.filter(z=>z.a===x.id||z.b===x.id).length,pair=past.filter(z=>[z.a,z.b].includes(p.id)&&[z.a,z.b].includes(q.id)).length;
@@ -2185,20 +2608,25 @@ function arena(p,to,mode,accepted=false){
  if(formal){win.wins++;win.arenaGrowth=Math.min(D.settings.arenaGrowthCap,win.arenaGrowth+1);lose.arenaGrowth=Math.max(0,lose.arenaGrowth-1);for(let x of [win,lose])x.martial=x.base+x.arenaGrowth+(x.milkDrunk||0)+(x.reward?.martial||0)+(x.manualMartial||0);}
  S.arena.unshift({a:p.id,b:q.id,day,formal,rounds,winner:win.name});return `${formal?'正式比武':'切磋'} · ${win.name}胜 · ${a}:${b}`;
 }
-function verdict(p,f,seal){let rows=D.questions.map((q,i)=>({answer:f['a'+i]||'',text:f['t'+i]||'',proof:[...new Set(f['p'+i]||[])].filter(x=>p.notes[x])}));p.verdict={rows,submitted:seal==='seal'||seal==='abstain',abstain:seal==='abstain'};}
+function verdict(p,f,seal){let rows=D.questions.map((q,i)=>({answer:String(f['a'+i]||''),text:String(f['t'+i]||'').slice(0,5000),proof:[...new Set(f['p'+i]||[])].filter(x=>p.notes[x])}));p.verdict={rows,submitted:seal==='seal'||seal==='abstain',abstain:seal==='abstain'};}
 const right=D.settings.answers;
 const support=D.settings.support;
 function settle(){
- if(S.stage!==6||S.settled||!humans().every(p=>p.verdict?.submitted))throw Error('请等实际席位全部交卷。');
- let candidates=[];for(const p of humans()){
+ if(S.stage!==6||S.settled||!humans().length||!humans().every(p=>p.verdict?.submitted))throw Error('请等实际席位全部交卷。');
+ const qualified=humans().filter(p=>p.registered&&!p.verdict?.abstain&&p.verdict?.rows?.length===right.length&&p.verdict.rows.every((r,i)=>r.answer===right[i]));
+  if(qualified.length>1&&qualified.some(p=>!Number.isInteger(p.verdict.review?.score)||p.verdict.review.score<0||p.verdict.review.score>4))throw Error('有多位四问全对，请先在后台「呈断复核」按完整度评分；群聊引用与个人案卷同等。');
+  let candidates=[];for(const p of humans()){
   let v=p.verdict,correct=v.abstain?0:v.rows.filter((r,i)=>r.answer===right[i]).length;
-  let score=v.abstain?0:v.rows.reduce((n,r,i)=>n+Number(r.proof.some(x=>support[i].includes(x))),0);
+  let score=v.abstain?0:(v.review?.score??0);
   if(p.registered){let martial=rnd(D.settings.participationDice);p.coins+=D.settings.participationCoins;p.martial+=martial;p.reward={coins:D.settings.participationCoins,martial,correct,score};}
-  if(correct===4)candidates.push({p,score});
+  if(p.registered&&correct===right.length)candidates.push({p,score});
  }
- if(candidates.length){let max=Math.max(...candidates.map(x=>x.score)),tied=candidates.filter(x=>x.score===max);S.tie=[];while(tied.length>1){let batch=tied.map(x=>({x,face:rnd(100)}));S.tie.push(batch.map(y=>({name:y.x.p.name,face:y.face})));let hi=Math.max(...batch.map(y=>y.face));tied=batch.filter(y=>y.face===hi).map(y=>y.x)}let p=tied[0].p;S.winner=p.name;S.prizeCustody=p.name;let i=addItem('顾横秋佩剑',p.id,'carry',{source:'结案彩头',bonus:0});i.holder=p.id;}
+ if(candidates.length){let max=Math.max(...candidates.map(x=>x.score)),tied=candidates.filter(x=>x.score===max);S.tie=[];while(tied.length>1){let batch=tied.map(x=>({x,face:rnd(100)}));S.tie.push(batch.map(y=>({name:y.x.p.name,face:y.face})));let hi=Math.max(...batch.map(y=>y.face));tied=batch.filter(y=>y.face===hi).map(y=>y.x)}let p=tied[0].p;S.winner=p.name;S.prizeCustody=p.name;const die=D.settings.verdictSwordDice??10,bonus=rnd(die);
+ let i=addItem('顾横秋佩剑',p.id,'carry',{source:'结案彩头',bonus,bonusDie:die,fold:2,custodian:p.id,cards:['sword']});
+ learnDrop(p,'sword','结案彩头：顾横秋佩剑');
+ S.swordAward={id:i.id,winner:p.name,die,bonus};}
  // Rank formal wins; tied ranks use additional three-game matches, without martial change.
- let ranks=all().filter(p=>p.wins>0).sort((a,b)=>b.wins-a.wins),ordered=[];
+ let ranks=humans().filter(p=>p.registered&&p.wins>0).sort((a,b)=>b.wins-a.wins),ordered=[];
  while(ranks.length){let n=ranks[0].wins,g=ranks.filter(p=>p.wins===n);ranks=ranks.filter(p=>p.wins!==n);
   while(g.length>1){let scores=g.map(p=>({p,n:0}));for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){let a=0,b=0;while(a<2&&b<2){let x=rnd(Math.max(2,g[i].martial)),y=rnd(Math.max(2,g[j].martial));if(x>y)a++;else if(y>x)b++;}scores[a>b?i:j].n++}let max=Math.max(...scores.map(x=>x.n)),t=scores.filter(x=>x.n===max);let winner=t[rnd(t.length)-1].p;ordered.push(winner);g=g.filter(p=>p!==winner)}
   if(g.length)ordered.push(g[0]);
@@ -2228,7 +2656,12 @@ function mapView(){
  <div class="map"><div class="titleline"><h3>郑氏逆旅 · 院舍图</h3><div class="actions">${B('floor','一层',1,floor===1?'active':'')}${B('floor','二层',2,floor===2?'active':'')}</div></div><div class="roof">北廊客房</div><div class="rooms">${row(ids.slice(0,5))}</div><div class="court"><div class="court-inner"><strong>${floor===1?'院 中 擂 台':'二 层 回 廊'}</strong>${floor===1?B('target','查看擂台','arena'):''}${B('target','发财树','tree:'+floor)}</div><div class="facilities">${f.map(k=>B('target',locs[k],k,target===k?'active':'',!openLoc(k))).join('')}</div></div><div class="roof">南廊客房</div><div class="rooms">${row(ids.slice(5))}</div><div class="entrance">${floor===1?'大门 · 落闩':'木梯 · 下楼'}</div><label class="rule">按名寻房 <input id="roomQuery" value="${esc(roomQuery)}" placeholder="姓名、房号"></label><div id="roomHits">${roomHits()}</div></div></div>`;
 }
 function roomHits(){let q=roomQuery.trim();return q?D.roster.filter(r=>r.name.includes(q)||String(r.room).includes(q)||r.title.includes(q)).map(r=>B('target',r.name+' · '+r.room+'号','room:'+r.room)).join('')||'未查到':''}
-function itemRow(i,buttons){return `<div class="itemrow"><div><b>${esc(i.name)}</b><div class="small">${esc(i.source||'实物')}</div></div><div class="actions">${buttons}</div></div>`}
+function itemRow(i,buttons){
+ const p=me(),own=i.holder===p.id||i.loc==='room:'+p.id,d=own&&i.source==='原稿特殊掉落'?dropDescription(D,i.name):null;
+ const detail=d?`<div class="small">${esc(d.kind)} · ${esc(d.description)}</div>`:'';
+ const links=own?(i.cards||[]).filter(id=>p.notes[id]&&card(id)).map(id=>B('openNote','线索：'+card(id).title,id)).join(''):'';
+ const readLedger=storyBag(i)&&i.holder===p.id&&i.loc==='carry'?(p.notes.ledger?B('openNote','线索：军资账册抄页','ledger'):[2,5,6].includes(S.stage)&&!S.settled?B('readLedger','查阅军资账册抄页',i.id):''):'';
+ return `<div class="itemrow"><div><b>${esc(i.name)}</b><div class="small">${esc(i.source||'实物')}${Number.isInteger(i.bonus)&&i.bonus>0?' · 武力＋'+i.bonus+(i.bonusDie?'（RD'+i.bonusDie+'）':''):''}</div>${detail}</div><div class="actions">${buttons}${links}${readLedger}</div></div>`}
 function roomView(id){
  let p=me(),owner=S.players[id],here=p.place==='room:'+id,own=id===p.id,items=roomItems(id);
  if(!owner)return `<div class="card">${title(id+'号房')}<p>空房。</p></div>`;
@@ -2287,8 +2720,8 @@ function profile(){let p=me(),r=rBy(p.id);return `<div class="layout"><div class
 function journal(){let p=me();return `<div class="sheet stack">${title('我亲见的行踪与骰记')}<div class="ledger">${p.journal.map(x=>`<article><span class="small">${esc(stages[x.stage])}</span><p>${esc(x.t)}</p></article>`).join('')||'<p>暂无记录。</p>'}</div></div>`}
 function verdictPage(){let p=me(),v=p.verdict;let options=[['尚不能确定',...names(),'多人合谋','意外'],['尚不能确定','旧案与师徒恩仇','争夺军库','擂台恩怨','争夺三生散','其他'],['尚不能确定','师徒关系','被夺剑','中毒','剑损坏','其他'],['尚不能确定','旧案知情者，死因另查','无关行旅','遭人谋害','参与合谋','其他']];
  if(S.stage<6)return `<div class="sheet">${title('私下呈断')}<p>待两轮探索完成，开放呈断。</p></div>`;
- return `<div class="sheet stack">${title('私下呈断',p.name)}${S.settled?`<div class="notice">结案 · ${p.reward?`${p.reward.coins}文 ＋ RD${D.settings.participationDice}武力 ${p.reward.martial}；四问答对 ${p.reward.correct} 项。`:'未登记参与奖励。'}\n顾横秋佩剑：${esc(S.prizeCustody)}</div>${(S.tie||[]).map(t=>`<p>RD100：${t.map(x=>esc(x.name)+' '+x.face).join(' / ')}</p>`).join('')}<details><summary>原稿真相（结案后开放）</summary>${D.truth.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:''}
- <form class="form" data-form="verdict">${D.questions.map((q,i)=>{let r=v?.rows[i]||{};return `<fieldset><legend>${esc(q)}</legend><label>判断<select name="a${i}" ${S.settled?'disabled':''}>${options[i].map(x=>O(x,x,x===r.answer)).join('')}</select></label><label>我的推测<textarea name="t${i}" rows="4" ${S.settled?'readonly':''}>${esc(r.text||'')}</textarea></label><details><summary>附上相关线索（可多选）</summary><div class="scroll">${notes().map(c=>`<label><input type="checkbox" name="p${i}" value="${esc(c.id)}" ${r.proof?.includes(c.id)?'checked':''} ${S.settled?'disabled':''}> ${esc(c.title)}</label>`).join('')}</div></details></fieldset>`}).join('')}${!S.settled?`<div class="actions"><button name="mode" value="draft">存草稿</button><button class="primary" name="mode" value="seal">私下呈交</button><button name="mode" value="abstain">自愿不作答</button></div>`:''}</form>${!S.settled?`<p class="small">参与调查：50文＋RD5武力。正确且完整者得顾横秋佩剑；并列RD100。四问及相关证据自动计分，自由推测留存供主持人复核。</p><p>实际席位：${humans().map(q=>esc(q.name)+(q.verdict?.submitted?' · 已交':' · 待交')).join('　')}</p><p class="small">等待主持人统一结算。</p>`:''}</div>`;
+ return `<div class="sheet stack">${title('私下呈断',p.name)}${S.settled?`<div class="notice">结案 · ${p.reward?`${p.reward.coins}文 ＋ RD${D.settings.participationDice}武力 ${p.reward.martial}；四问答对 ${p.reward.correct} 项。`:'未登记参与奖励。'}\n顾横秋佩剑：${esc(S.prizeCustody)}${S.swordAward?' · RD'+S.swordAward.die+' = '+S.swordAward.bonus+' · 装备武力＋'+S.swordAward.bonus:''}</div>${(S.tie||[]).map(t=>`<p>RD100：${t.map(x=>esc(x.name)+' '+x.face).join(' / ')}</p>`).join('')}<details><summary>原稿真相（结案后开放）</summary>${D.truth.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:''}
+ <form class="form" data-form="verdict">${D.questions.map((q,i)=>{let r=v?.rows[i]||{};return `<fieldset><legend>${esc(q)}</legend><label>判断<select name="a${i}" ${S.settled?'disabled':''}>${options[i].map(x=>O(x,x,x===r.answer)).join('')}</select></label><label>我的推测及依据（可引用群聊中其他玩家的情报）<textarea name="t${i}" rows="4" ${S.settled?'readonly':''}>${esc(r.text||'')}</textarea></label><details><summary>附上相关线索（可多选）</summary><div class="scroll">${notes().map(c=>`<label><input type="checkbox" name="p${i}" value="${esc(c.id)}" ${r.proof?.includes(c.id)?'checked':''} ${S.settled?'disabled':''}> ${esc(c.title)}</label>`).join('')}</div></details></fieldset>`}).join('')}${!S.settled?`<div class="actions"><button name="mode" value="draft">存草稿</button><button class="primary" name="mode" value="seal">私下呈交</button><button name="mode" value="abstain">自愿不作答</button></div>`:''}</form>${!S.settled?`<p class="small">参与调查：50文＋RD5武力。正确且完整者得顾横秋佩剑（武力＋RD${D.settings.verdictSwordDice??10}，装备时生效）；并列RD100。四问判断由系统核对；多人全对时，主持按推理完整度复核，群聊情报与个人案卷同等，不按个人卡片数量加分。</p><p>实际席位：${humans().map(q=>esc(q.name)+(q.verdict?.submitted?' · 已交':' · 待交')).join('　')}</p><p class="small">等待主持人统一结算。</p>`:''}</div>`;
 }
 function render(){
  if(!S){$('app').innerHTML=cover();$('top').innerHTML='';return}
@@ -2322,7 +2755,7 @@ function legacyAction(a,v){
  case'pack':i=itemBy(v);if(!i||i.loc!=='room:'+p.id||p.place!==i.loc)throw Error('物件不在自己房中。');i.loc='carry';i.holder=p.id;break;
  case'stash':i=itemBy(v);if(!i||i.holder!==p.id||p.place!=='room:'+p.id)throw Error('须在自己房内。');i.loc=p.place;i.holder=null;if(p.weapon===i.id)p.weapon=null;break;
  case'drop':i=itemBy(v);if(!i||i.holder!==p.id||!canInvestigate()||p.place.startsWith('room:'))throw Error('须携带实物并在公共地点。');i.loc=p.place;i.holder=null;i.dropped=true;if(p.weapon===i.id)p.weapon=null;log(p,'遗落 '+i.name+' · '+placeName(p.place));break;
- case'equip':i=itemBy(v);if(i?.holder!==p.id)throw Error('不在行囊。');p.weapon=p.weapon===v?null:v;break;
+ case'equip':i=itemBy(v);if(i?.holder!==p.id||i.loc!=='carry'||!Number.isInteger(i.bonus)||i.bonus<=0)throw Error('不在行囊或无装备加成。');p.weapon=p.weapon===v?null:v;break;
  case'water':if(p.water>=3||S.settled)throw Error('已用完。');p.water++;if(rnd(2)===1){p.coins+=5;notify('五文')}else notify('无额外财物');break;
  case'openNote':if(!p.notes[v])throw Error('这页不在你的案卷。');noteId=v;tab='notes';break;
  case'closeNote':noteId=null;break;
@@ -2384,7 +2817,7 @@ function originalProfile(){
  return `<div class="layout"><div class="sheet stack">${title(p.name,'人设原页')}${Object.entries(orig).map(([k,v])=>`<div class="rule"><h3>${esc(k)}</h3><p class="note-text">${esc(v)}</p></div>`).join('')}</div><div class="sheet stack">${title('本事登记')}<p>第一折固定武力：${p.base??'未登记'}</p><p>当前武力：${p.martial??'未登记'}</p><h3>原有本事</h3>${p.skills.map(s=>`<p>${esc(s)}</p>`).join('')}<h3>福至心灵</h3><p>${esc(p.newSkill)}</p><p class="small">本事只供行戏，不附数值加成；新习本事可在后续副本按 RD50 判定。</p></div></div>`;
 }
 function openingLearn(p,i){
- const ids={2:['teacher','rumour'],3:['rumour'],4:['traveller'],5:['recognition','badge'],6:['road'],7:['oldaccount'],9:['bar'],10:['sword','uncertain']};
+ const ids={2:['teacher','rumour'],3:['rumour'],4:['traveller'],5:['recognition'],6:['road'],7:['oldaccount'],9:['bar'],10:['uncertain']};
  for(let id of ids[i]||[])learn(p,id,'共同导入 · 原文');
  if(!p.readPages.includes(i))p.readPages.push(i);
 }
@@ -2494,14 +2927,20 @@ function listen(p,k){
 function quickNPC(p,n,topic){
  if(!npcPresent(n,p))throw Error('此人不在此处。');
  if(!talkTopics(n,p).some(x=>x[0]===topic))throw Error('尚未开放此项问证。');
- if(['letter','han-sword'].includes(topic)){
+ if(['letter','han-sword','kinship','confession'].includes(topic)){
   if(S.stage<5||S.settled)throw Error('待两轮探索结束后对质。');
-  if(!confirm('请管理依据原稿及实际行戏确认：韩照是否同意出示此物？'))return '韩照未出示。';
-  learn(p,topic,'管理确认 · 原稿物件说明');return card(topic).text;
+  S.npcRequests??=[];
+   if(S.npcRequests.some(r=>r.player===p.id&&r.topic===topic&&r.status==='待核准'))return '已递交主持人，等待核准。';
+   S.npcRequests.push({id:++S.seq,player:p.id,topic,status:'待核准',stage:S.stage});
+   return '已递交主持人，等待核准；未取得物证。';
  }
- requireTime(p);attempt(p,'npc:'+n+':'+topic);
- let r=rdCheck(p,'问证 '+n);if(!r.ok)return r.text;
- learn(p,topic,topic==='identity'?'辨认旧军腰牌 · 原稿身份说明':'原文已有见闻');
+ if(publicInquiry.includes(topic)&&[2,5,6].includes(S.stage)&&!S.settled){
+   if(knowsActive(topic))throw Error('此条见闻已有玩家取得，请在群内交换情报。');
+   learn(p,topic,'交涉补充 · 原稿摘录（非新增实物）');return card(topic).text;
+  }
+  requireTime(p);attempt(p,'npc:'+n+':'+topic);
+  let r=rdCheck(p,'问证 '+n);if(!r.ok)return r.text;
+ learn(p,topic,topic==='identity'?'辨认旧军腰牌 · 原稿身份说明':'问证所得 · 原稿摘录（非NPC逐字证词）');
  return r.text+'\n'+card(topic).text;
 }
 function quickGuest(p,id){
@@ -2536,7 +2975,7 @@ function mapView(){
  <div class="court"><div class="court-inner"><strong>${floor===1?'院 中 擂 台':'二 层 回 廊'}</strong>${floor===1?B('target',label('arena','查看擂台'),'arena',p.place==='arena'?'self-place':''):''}${B('target',label('tree:'+floor,'发财树'),'tree:'+floor,p.place==='tree:'+floor?'self-place':'')}${floor===1?B('target','🐈 客栈狸奴','cat',target==='cat'?'active':''):''}</div><div class="facilities">${f.map(k=>B('target',label(k,(k==='stable'?'马厩':locs[k])+(attempted(p,'loot:'+k)?' ✓':'')),k,(target===k?'active ':'')+(p.place===k?'self-place':''))).join('')}</div></div>
  <div class="roof">${floor===1?'一':'二'}层 · 南廊客房</div><div class="rooms">${row(ids.slice(5))}</div><div class="entrance">${floor===1?'大门 · 落闩':'木梯 · 下楼'}</div>
  <label class="rule">按名寻房 <input id="roomQuery" value="${esc(roomQuery)}" placeholder="姓名、房号"></label><div id="roomHits">${roomHits()}</div></div>
- <div class="card"><h3>本轮探查</h3><p class="small">全场统一五分钟，自由往返；到时自动进入交涉。地图只标出自己的位置。公共地点的查探、成功偷听共用一次 RD6 掉落；遗落物先到先得。私人客房只作拜访、留帖与交涉。</p><div class="ledger">${p.journal.filter(x=>x.stage===S.stage).slice(0,5).map(x=>`<article>${esc(x.t)}</article>`).join('')}</div></div>${activityGuide(p)}</div>`;
+ <div class="card"><h3>本轮探查</h3><p class="small">全场统一五分钟，自由往返；到时自动进入交涉。地图只标出自己的位置。公共地点的查探、成功偷听共用一次 RD6 掉落；不同骰点可取得不同原文见闻。遗落物先到先得。私人客房只作拜访、留帖与交涉。</p><div class="ledger">${p.journal.filter(x=>x.stage===S.stage).slice(0,5).map(x=>`<article>${esc(x.t)}</article>`).join('')}</div></div>${activityGuide(p)}</div>`;
 }
 function roomView(id){
  let p=me(),q=S.players[id],k='room:'+id,here=p.place===k,own=id===p.id,items=own?roomItems(id):[];
@@ -2557,8 +2996,8 @@ function venueView(k){
  let valid=validPublic(k),locked=ph===1&&['rooms','store'].includes(k);
  let npcs=k==='hall'?['郑白头','安九郎','苏摩']:k==='porch'?['商旅','伙计']:k==='rooms'&&ph===2?['韩照','伙计']:[];
  let quick=npcs.flatMap(n=>talkTopics(n,p).filter(([id])=>!p.notes[id]).map(([id,t])=>{
-  let later=['letter','han-sword'].includes(id);
-  return B('quickNPC',n+' · '+t,n+'|'+id,'',later?S.stage<5||S.settled:!running()||attempted(p,'npc:'+n+':'+id));
+  let later=['letter','han-sword','kinship','confession'].includes(id),discussion=publicInquiry.includes(id)&&[2,5,6].includes(S.stage);
+   return B('quickNPC',n+' · '+t,n+'|'+id,'',later?S.stage<5||S.settled:discussion?S.settled:!running()||attempted(p,'npc:'+n+':'+id));
  }));
  return `<div class="sheet stack">${title(locs[k]||k,here?'我在此处':'')}<div class="manga-panel"><div class="manga-art ${k==='hall'?'hall':''}" ${art(({hall:'hall',porch:'threshold',yard:'snow',east:'window',rooms:'window',store:'ledger'})[k]||'snow')}></div></div>
  <div class="actions">${valid?B('publicSearch','查探 · RD6',k,'primary',!running()||attempted(p,'public:'+k)):''}${B('walk',k==='east'&&ph===1?'前往东厢门外':'前往此处',k,'',locked||(!running()&&![2,5,6].includes(S.stage))||here||S.settled)}${['hall','east','rooms'].includes(k)&&!locked?B('listen','门外偷听',k,'',!running()||attempted(p,'listen:'+k)):''}</div>
@@ -2594,9 +3033,10 @@ function action(a,v){
    if(v==='east'&&phase()===1){let t=departure(p);if(t)rememberResult(p,v,t);}
   }else if([2,5,6].includes(S.stage)&&!S.settled)arrive(p,v==='east'&&phase()===1?'corridor':v);
   else requireTime(p);
-  save();render();return;
- }
- if(a==='searchRoom'){let t=roomSearch(p,v);rememberResult(p,'room:'+v,t);save();render();return}
+  if(validPublic(v)&&S.stage>0&&!p.notes[v]){const t=publicObservation(p,v);if(t)rememberResult(p,v,t);}
+   save();render();return;
+  }
+  if(a==='searchRoom'){let t=roomSearch(p,v);rememberResult(p,'room:'+v,t);save();render();return}
  if(a==='ownRoom'){if(activeSearch())requireTime(p);arrive(p,'room:'+p.id);save();render();return}
  if(a==='listen'){let t=listen(p,v);rememberResult(p,v,t);save();render();return}
  if(a==='quickNPC'){let [n,id]=v.split('|');if(!npcPresent(n,p)&&!(n==='伙计'&&p.place==='porch'))throw Error('此人不在此处。');let t=quickNPC(p,n,id);rememberResult(p,p.place,t);save();render();return}
@@ -2604,8 +3044,14 @@ function action(a,v){
  if(a==='inspectRoom'||a==='enter'){notify(roomSearch(p,v));save();render();return}
  if(['take','lookItem','drop','move','leaveRoom'].includes(a))requireTime(p);
  if(a==='requestRoom'||a==='requestIdentify')throw Error('私人物件由本人主动出示或赠送。');
- if(a==='take'){let i=itemBy(v);if(!canTake(p,i))throw Error('物件已不在此处。');claimItem(p,i,p.place);rememberResult(p,p.place,'取得：'+i.name+' · 已收入行囊');save();render();return}
+ if(a==='take'){let i=itemBy(v);if(!canTake(p,i))throw Error('物件已不在此处。');claimItem(p,i,p.place);rememberResult(p,p.place,acquiredItemText(p,i));save();render();return}
  if(a==='lookItem'){let i=itemBy(v);if(i?.animalMilk)throw Error('驼乳是日常物件。');if(i?.loc.startsWith('room:')&&i.loc!=='room:'+p.id)throw Error('私人物件须由房主同意出示。')}
+ if(a==='readLedger'){
+  const i=itemBy(v);
+  if(S.settled||![2,5,6].includes(S.stage)||!storyBag(i)||i.holder!==p.id||i.loc!=='carry'||p.notes.ledger)throw Error('须由持有油布包的玩家在交涉阶段查阅。');
+  if(activeSearch())requireTime(p);
+  learn(p,'ledger','本人查阅陆平油布包 · 原文摘录');noteId='ledger';tab='notes';log(p,'查阅军资账册抄页');return;
+ }
  if(a==='copyEvidence'){if(!p.notes[v])throw Error('此页不在你的案卷。');let c=card(v);copyText(c.title+'\n'+c.text);return;}
  if(a==='check')return;
  let result=legacyAction(a,v);return result;
@@ -2685,31 +3131,36 @@ function validPublic(k){return (phase()===1?['hall','porch','yard']:['hall','por
 function publicObservation(p,k){
  if(!validPublic(k))return '';
  learn(p,k);
- if(k==='porch'){learn(p,'traveller');learn(p,'badge')}
- if(k==='east'&&phase()===2)learn(p,'sword');
+ if(k==='porch')learn(p,'traveller');
+ if(k==='east')learn(p,'sword','东厢基本见闻 · 原文');
  return card(k).text;
 }
 function publicReward(p,k){
  if(!validPublic(k)||attempted(p,'loot:'+k))return '';
  attempt(p,'loot:'+k);
- let face=rnd(6),summary='无额外财物',extra='';
- if(face===4||face===5){let n=face===4?10:20;p.coins+=n;summary=n+'文'}
+ let face=rnd(6),summary='无额外财物',text=summary;
+ if(face===4||face===5){let n=face===4?10:20;p.coins+=n;summary='获得'+n+'文';text=summary+'\n行资＋'+n+'文，不占行囊。'}
  if(face===6){
   let index=S.pool[k]||0,entry=pools[k]?.[index];if(entry)S.pool[k]=index+1;
-  if(!entry){p.coins+=20;summary='20文（当地特殊物品已取尽）'}
-  else if(typeof entry[0]==='number'){p.coins+=entry[0];summary=entry[0]+'文'}
-  else if(entry[0]==='顾横秋佩剑'){summary='顾横秋佩剑 · 郑白头暂管，结案后按原规则发放';learn(p,'sword')}
+  if(!entry){p.coins+=20;summary='获得20文（当地特殊物品已取尽）';text=summary+'\n行资＋20文，不占行囊。'}
   else{
-   let i=addItem(entry[0],null,'carry',{source:'原稿特殊掉落',cards:entry.slice(1)});
-   i.holder=p.id;i.custodian=p.id;
-   entry.slice(1).forEach(id=>learn(p,id,'取得原件：'+i.name));
-   summary=i.name+' · 已收入行囊';
-   extra=entry.slice(1).map(id=>card(id)?.text||'').filter(Boolean).join('\n\n');
+   const d=dropPresentation(D,entry);summary=d.summary;text=d.text;
+   if(typeof entry[0]==='number')p.coins+=entry[0];
+   else{
+    let i=addItem(entry[0],null,'carry',{source:'原稿特殊掉落',cards:d.ids,fold:2});
+    i.holder=p.id;i.custodian=p.id;
+    d.ids.forEach(id=>learnDrop(p,id,'取得原件：'+i.name));
+   }
   }
  }
- S.rollOrder.push({name:p.name,phase:phase(),place:k,face,summary});
+ const extra=D.settings.rdClues?.[k]?.[String(face)];
+ if(extra&&card(extra)){
+  learn(p,extra,placeName(k)+' · RD6 '+face+' · 原文见闻');
+  text+='\n\n【补充见闻】\n【'+card(extra).title+'】\n'+card(extra).text;
+ }
+ S.rollOrder.push({name:p.name,playerId:p.id,phase:phase(),place:k,face,summary});
  log(p,`${placeName(k)} · RD6 ${face} · ${summary}`);
- return `RD6 ${face} · ${summary}`+(extra?'\n\n'+extra:'');
+ return `RD6 ${face} · ${text}`;
 }
 function rememberResult(p,k,text){
  p.results??={};(p.results[k]??=[]).unshift({stage:S.stage,text});
@@ -2725,7 +3176,7 @@ function unread(p){return S.inbox.filter(e=>e.to===p.id&&!e.read).length}
 function departure(p){
  if(phase()!==1||!running(p)||remaining(p)>LIMIT/2||S.departureSeen||attempted(p,'departure'))return '';
  attempt(p,'departure');if(rnd(6)!==6)return '';
- S.departureSeen=p.id;learn(p,'han-departure','东厢门外 · 亲见');return card('han-departure').text;
+ S.departureSeen=p.id;learn(p,'han-departure','东厢门外 · 亲见');const c=card('han-departure');return c.title+'\n'+c.text;
 }
 function socialTime(p){if(S.settled)throw Error('本折已结案。');if(activeSearch())requireTime(p);}
 function knock(p,id){
@@ -2734,7 +3185,7 @@ function knock(p,id){
  S.inbox.push({id:++S.seq,from:p.id,to:id,said:'敲门拜访',topic:'visit',status:'待答',read:false});return '已递出拜访请求。';
 }
 function visitRoom(p,id){
- socialTime(p);let e=S.inbox.find(e=>e.from===p.id&&e.to===id&&e.topic==='visit'&&e.status==='同意拜访');
+ socialTime(p);if(!S.players[id]||S.players[id].bot)throw Error('该房主人已停用。');let e=S.inbox.find(e=>e.from===p.id&&e.to===id&&e.topic==='visit'&&e.status==='同意拜访');
  if(!e)throw Error('须经房主同意。');e.status='已拜访';arrive(p,'room:'+id);return '应邀入房。';
 }
 function postDoor(p,id,x){
@@ -2817,8 +3268,12 @@ function notify(t){__output.toast=String(t??'')}
 function copyText(t){__output.copy=String(t)}
 function record(p){return p.record??={leftMartial:null,firstFortune:'',secondFortune:'',eligibility:'',martialArts:''}}
 function countItems(items){
- let counts=new Map();for(let i of items)counts.set(i.name,(counts.get(i.name)||0)+1);
- return [...counts].map(([n,c])=>n+'×'+c).join('、')||'—';
+ let counts=new Map();
+ for(let i of items){
+  const bonus=i.name==='顾横秋佩剑'&&Number.isInteger(i.bonus)&&i.bonus>0?i.bonus:0;
+  const key=JSON.stringify([i.name,bonus]);counts.set(key,(counts.get(key)||0)+1);
+ }
+ return [...counts].map(([key,c])=>{const [n,b]=JSON.parse(key);return n+(b?'（武力＋'+b+'）':'')+'×'+c}).join('、')||'—';
 }
 function groupRecord(p){
  let r=record(p),items=Object.values(S.items).filter(i=>(i.holder===p.id&&i.loc==='carry'||i.loc==='room:'+p.id&&(i.original===p.id||i.custodian===p.id))&&i.source!=='人设原文');
@@ -3010,6 +3465,57 @@ function commit(state,data=game.data,force=false){
   let next={data,state,rev:game.rev+1};game=next;
  }
 }
+
+function migrateSwordAndExcerpt(){
+ const cfg=game.data.settings,clue=game.data.clues?.['han-departure'];
+ const oldSword=game.state.settled&&!game.state.swordAward&&Object.values(game.state.items).find(i=>i.name==='顾横秋佩剑'&&i.source==='结案彩头'&&i.bonus===0&&!i.bonusDie);
+ const oldClue=clue?.text==='韩照仓促离开东厢。';
+ if(Object.hasOwn(cfg,'verdictSwordDice')&&!oldClue&&!oldSword)return;
+ const data=clone(game.data),state=clone(game.state);
+ if(!Object.hasOwn(data.settings,'verdictSwordDice'))data.settings.verdictSwordDice=10;
+ if(oldClue){
+  const c=data.clues['han-departure'];c.text='仓促离开东厢。';
+  if(c.title==='东厢门外 · 亲见')c.title='东厢门外 · 亲见韩照';
+  const prior='韩照仓促离开东厢。',excerpt=c.title+'\n'+c.text;
+  for(const p of Object.values(state.players)){
+   for(const rows of Object.values(p.results||{}))for(const r of rows)if(typeof r.text==='string')r.text=r.text.split(prior).join(excerpt);
+   for(const j of p.journal||[])if(typeof j.t==='string'&&j.t.includes(prior))j.t=j.t.split(prior).join(excerpt);
+  }
+ }
+ if(oldSword){
+  const i=state.items[oldSword.id],die=data.settings.verdictSwordDice;
+  i.bonus=roll(die);i.bonusDie=die;i.fold=2;
+  state.swordAward={id:i.id,winner:state.winner||state.prizeCustody,die,bonus:i.bonus};
+ }
+ backup();commit(state,data,true);
+}
+
+
+function migrateDropDetails(){
+ const old=game.data.settings;
+ if(old.dropTextVersion===3)return;
+ const data=clone(game.data),state=clone(game.state),cfg=data.settings,def=initialData.settings;
+ cfg.dropDetails={...clone(def.dropDetails),...(cfg.dropDetails||{})};
+ delete cfg.dropDetails['顾横秋佩剑'];
+ cfg.dropDetails['陆平油布包']=clone(def.dropDetails['陆平油布包']);
+ cfg.rdClues=clone(def.rdClues);
+ for(const [id,c] of Object.entries(initialData.clues))if(id.startsWith('rd-')||['old-accusation','old-name','old-funds','old-killing','kinship','lu-return','lu-road','confession','ledger','eaves-east','letter','weatherproof'].includes(id))data.clues[id]=clone(c);
+ if(data.clues.cloth?.text==='染血旧布')data.clues.cloth.text=initialData.clues.cloth.text;
+ const east=cfg.pools.east||[],used=state.pool.east||0;
+ state.pool.east=Math.max(0,used-east.slice(0,used).filter(e=>e[0]==='顾横秋佩剑').length);
+ cfg.pools.east=east.filter(e=>e[0]!=='顾横秋佩剑');
+ cfg.pools.porch=(cfg.pools.porch||[]).map(e=>e[0]==='陆平油布包'?e.filter(x=>x!=='ledger'):e);
+ for(const [id,i] of Object.entries(state.items)){
+  if(i.name==='陆平油布包'&&i.source==='原稿特殊掉落')i.cards=[...new Set([...(i.cards||[]).filter(x=>x!=='ledger'),'confession'])];
+  if(i.name==='顾横秋佩剑'&&i.source==='原稿特殊掉落'){
+   delete state.items[id];for(const p of Object.values(state.players))if(p.weapon===id)p.weapon=null;
+  }
+ }
+ cfg.support=clone(def.support);
+ cfg.dropTextVersion=3;
+ backup();commit(state,data,true);
+}
+
 function tick(){
  if(![1,4].includes(game.state.stage)||!game.state.deadline)return;
  let id=Object.keys(game.state.players)[0];if(!id)return;
@@ -3139,12 +3645,16 @@ function validate(data,state){
  if(!state||!state.players||!state.items||!state.cards||!Array.isArray(state.inbox)||!Array.isArray(state.arena)||!Number.isInteger(state.stage)||state.stage<0||state.stage>6)throw Error('存卷结构不完整');
  if(ids.length!==Object.keys(state.players).length||ids.some(id=>!state.players[id]||state.players[id].id!==id))throw Error('剧本席位和存卷席位必须一致；增删席位请同时编辑两份 JSON。');
  for(let r of data.roster){let p=state.players[String(r.room)];if(!r.name||p.name!==r.name||!r.profile||!Array.isArray(r.items)||!Array.isArray(data.skills[r.name]))throw Error('人设、技能与玩家姓名必须对应');for(let k of ['coins','arenaGrowth','wins'])if(!Number.isSafeInteger(p[k])||p[k]<0)throw Error(p.name+' 的 '+k+' 无效');for(let k of ['base','martial'])if(p[k]!==null&&(!Number.isSafeInteger(p[k])||p[k]<1||p[k]>100000))throw Error(p.name+' 的武力无效');if(p.registered&&!p.bot&&(!p.base||!p.martial))throw Error(p.name+' 已登记但缺少武力');if(!p.notes||!Array.isArray(p.history)||!Array.isArray(p.journal)||!Array.isArray(p.skills))throw Error(p.name+' 的存卷字段缺失')}
- let cfg=data.settings;for(let k of ['roundSeconds','listenDC','arenaDaily','arenaPair','arenaGrowthCap','milkCap','milkAttempts','participationDice'])if(!Number.isSafeInteger(cfg[k])||cfg[k]<1||cfg[k]>86400)throw Error('规则数值无效：'+k);
+ let cfg=data.settings;if(Object.hasOwn(cfg,'verdictSwordDice')&&(!Number.isSafeInteger(cfg.verdictSwordDice)||cfg.verdictSwordDice<1||cfg.verdictSwordDice>1000000))throw Error('佩剑骰面无效');for(let k of ['roundSeconds','listenDC','arenaDaily','arenaPair','arenaGrowthCap','milkCap','milkAttempts','participationDice'])if(!Number.isSafeInteger(cfg[k])||cfg[k]<1||cfg[k]>86400)throw Error('规则数值无效：'+k);
+ if(Object.values(cfg.pools||{}).some(rows=>Array.isArray(rows)&&rows.some(e=>Array.isArray(e)&&e[0]==='顾横秋佩剑')))throw Error('顾横秋佩剑只作为结案奖励，不可加入随机掉落池');
  if(!Number.isSafeInteger(cfg.participationCoins)||cfg.participationCoins<0||!cfg.pools||!Array.isArray(cfg.arenaPrizes)||cfg.arenaPrizes.length<3||!Array.isArray(cfg.answers)||!Array.isArray(cfg.support))throw Error('奖励或答案配置无效');
+ for(const [k,faces] of Object.entries(cfg.rdClues||{})){
+  if(!['hall','porch','yard','east','rooms','store'].includes(k)||!faces||typeof faces!=='object'||Array.isArray(faces)||Object.entries(faces).some(([face,id])=>!['2','3','4','5'].includes(face)||!data.clues[id]))throw Error('补充见闻配置无效：'+k);
+ }
  if([1,4].includes(state.stage)&&(!Number.isFinite(state.deadline)||state.deadline<1))throw Error('探索阶段必须设置服务器截止时间');
  for(let [id,i] of Object.entries(state.items))if(i.id!==id||typeof i.name!=='string'||typeof i.loc!=='string'||i.holder&&!state.players[i.holder])throw Error('物件记录无效：'+id);
 }
-function adminView(){return {...publicStatus(),data:game.data,state:game.state,access:{admin:access.admin,claimed:Object.fromEntries(Object.keys(access.claims).map(id=>[id,true]))},records:records()}}
+function adminView(){return {...publicStatus(),dropReference:dropReference(game.data,game.state),data:game.data,state:game.state,access:{admin:access.admin,claimed:Object.fromEntries(Object.keys(access.claims).map(id=>[id,true]))},records:records()}}
 function adminAction(b){
  if(b.rev!==game.rev)throw Error('存卷已被更新，请刷新后台后再保存。');
  let state=clone(game.state),data=clone(game.data),id=Object.keys(state.players)[0],c;
@@ -3160,7 +3670,9 @@ function adminAction(b){
   if(x.record)p.record={...p.record,...x.record};
   if(p.base!=null&&p.martial!=null)p.manualMartial=p.martial-p.base-p.arenaGrowth-(p.milkDrunk||0)-(p.reward?.martial||0);
   if(x.skills)p.skills=x.skills;if(typeof x.newSkill==='string')p.newSkill=x.newSkill;
-  if([1,4].includes(state.stage)&&!p.bot&&!p.clocks?.[state.stage<3?1:2]){let ph=state.stage<3?1:2;p.clocks??={};p.clocks[ph]={start:Date.now(),end:state.deadline,done:false};p.attempts??={};p.attempts[ph]??={}}
+   if(!Object.values(state.players).some(q=>!q.bot))throw Error('至少保留一个启用席位。');
+  if(state.stage>0&&!p.bot&&!p.registered)throw Error('开场后启用席位须先登记武力。');
+   if([1,4].includes(state.stage)&&!p.bot&&!p.clocks?.[state.stage<3?1:2]){let ph=state.stage<3?1:2;p.clocks??={};p.clocks[ph]={start:Date.now(),end:state.deadline,done:false};p.attempts??={};p.attempts[ph]??={}}
  }else if(b.op==='deletePlayer'){
   const who=String(b.id||''),p=state.players[who];
   if(!p)throw Error('无此席位，可能已删除。');
@@ -3188,8 +3700,26 @@ function adminAction(b){
    if(q.visits)delete q.visits[who];
   }
   state.gmActivity=(state.gmActivity||[]).filter(e=>String(e.id)!==who);
+   state.npcRequests=(state.npcRequests||[]).filter(e=>String(e.player)!==who);
   // Release the old session; the original game is backed up by the transaction below.
   releaseSeat(who);
+ }else if(b.op==='reviewVerdict'){
+   const p=state.players[String(b.id)],v=p?.verdict,score=Number(b.score);
+   if(state.stage!==6||state.settled||!p||p.bot||!p.registered||!v?.submitted||v.abstain||v.rows?.length!==data.settings.answers.length||!v.rows.every((r,i)=>r.answer===data.settings.answers[i]))throw Error('此呈断不在复核范围内。');
+   if(!Number.isInteger(score)||score<0||score>4)throw Error('完整度须为0—4分。');
+   v.review={score,comment:String(b.comment||'').slice(0,1000)};
+ }else if(b.op==='npcDecision'){
+   const r=(state.npcRequests||[]).find(x=>String(x.id)===String(b.id)&&x.status==='待核准');
+   const p=r&&state.players[r.player];
+   if(!r||!p||p.bot||state.settled||state.stage<5||!['letter','han-sword','kinship','confession','ledger'].includes(r.topic))throw Error('该问证已失效。');
+   if(b.decision==='approve'&&['confession','ledger'].includes(r.topic)&&Object.values(state.items).some(i=>i.name==='陆平油布包'&&i.source==='原稿特殊掉落'&&(i.cards||[]).includes('confession')&&(i.holder?Boolean(state.players[i.holder]&&!state.players[i.holder].bot):i.loc.startsWith('room:')?Boolean(state.players[i.loc.slice(5)]&&!state.players[i.loc.slice(5)].bot):false)))throw Error('油布包已归玩家保管，不可绕过持有人。');
+   if(!['approve','refuse'].includes(b.decision))throw Error('无效核准操作。');
+   if(b.decision==='approve'&&r.topic==='confession'&&Object.values(state.players).some(q=>!q.bot&&q.registered&&q.notes.confession))throw Error('已有玩家取得认罪书线索，请在群内交换情报。可拒绝此重复申请。');
+   r.status=b.decision==='approve'?'已核准':'未核准';
+   if(b.decision==='approve'){
+    p.notes[r.topic]??={source:'主持核准 · 原文物件说明',stage:state.stage};
+    p.journal.unshift({t:'主持核准：'+data.clues[r.topic].title+'\n'+data.clues[r.topic].text,stage:state.stage});
+   }else p.journal.unshift({t:'主持未核准：'+data.clues[r.topic].title,stage:state.stage});
  }else if(b.op==='timer'){
   if(![1,4].includes(state.stage))throw Error('当前不在探索阶段');
   let seconds=Number(b.seconds);if(!Number.isInteger(seconds)||seconds<1||seconds>86400)throw Error('时间无效');
@@ -3243,11 +3773,11 @@ function adminAction(b){
   if(p==='/api/admin'&&s.role==='admin'){if(m==='GET')return jsonResponse(200,adminView());if(m==='POST')return jsonResponse(200,adminAction(b))}
   return jsonResponse(404,{error:'未开放此路径'});
  }
- tick();
+ migrateSwordAndExcerpt();migrateDropDetails();tick();
  const safeSnapshot=()=>({game,access,sessions:Object.fromEntries(sessions),attempts:Object.fromEntries(attempts)});
  const afterTick=req?.method==='POST'?clone(safeSnapshot()):null;
  let response;
- try{response=handle()}catch(e){return {response:jsonResponse(400,{error:String(e.message||e).slice(0,300)}),snapshot:afterTick||safeSnapshot(),backupNeeded:false}}
+ try{response=handle()}catch(e){return {response:jsonResponse(400,{error:String(e.message||e).slice(0,300)}),snapshot:afterTick||safeSnapshot(),backupNeeded}}
  return {response,snapshot:safeSnapshot(),backupNeeded};
 }
 const SCHEMA=[
