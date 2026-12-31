@@ -45,7 +45,7 @@ function toast(message){$('toast').textContent=message;clearTimeout(toastTimer);
 // Session history: store committed document states, not navigation or preview frames.
 const undoStack=[],redoStack=[];
 let historyBase=null,historyRestoring=false;
-const historySkip=new Set(['activeGrouping','lastView','lastIndex','libraryId','libraryName']);
+const historySkip=new Set(['activeGrouping','lastView','lastIndex']);
 function snapshot(){return {state:structuredClone(state),grouping,index,view,category,pictureIndex};}
 function sameDocument(a,b,root=true){
  if(a===b)return true;
@@ -74,7 +74,7 @@ function travelHistory(back){
  to.push(snapshot());if(to.length>50)to.shift();
  const target=from.pop();historyRestoring=true;
  try{
-  const identity={libraryId:state.libraryId,libraryName:state.libraryName};state=structuredClone(target.state);Object.assign(state,identity);grouping=target.grouping;view=target.view;category=target.category;
+  state=structuredClone(target.state);grouping=target.grouping;view=target.view;category=target.category;
   index=clamp(target.index,0,state.entries.length-1);pictureIndex=target.pictureIndex;
   placingNote=false;selectedFree=-1;hideInline();closeCanvasMenu();syncLabels();persist(false);historyBase=snapshot();render();
   prime().then(()=>renderCanvas()).catch(()=>{});
@@ -86,52 +86,16 @@ document.addEventListener('keydown',e=>{
  if(!(e.ctrlKey||e.metaKey)||e.altKey||e.target.closest('input,textarea,select,[contenteditable="true"]')||$('dialog').open)return;
  const k=e.key.toLowerCase();if(k==='z'||k==='y'){e.preventDefault();travelHistory(k==='z'&&!e.shiftKey);}
 });
-
 const localDraftPrefix='suimo-editorial-studio:';
-const libraryId=()=>globalThis.crypto?.randomUUID?.()||('work-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
-const archiveKey=()=>draftKey+':named-archives';
-const localLibraryKey=()=> 'suimo:'+archiveKey();
-let libraryBusy=false,libraryReady=false;
-function validLibraryDraft(d){return !!(d&&Array.isArray(d.entries)&&d.entries.length);}
-function localLibrary(){
- let raw;try{raw=localStorage.getItem(localLibraryKey());}catch(e){if(db)return {current:null,archives:[]};throw e;}
- if(!raw)return {current:null,archives:[]};
- const value=JSON.parse(raw);
- if(Array.isArray(value))return {current:null,archives:value};
- if(value?.version===2&&validLibraryDraft(value.current)&&Array.isArray(value.archives))return value;
- throw Error('本机文集索引无法读取，请保留浏览器数据并先导出当前文集。');
-}
-function readLocalDraft(){try{const box=localLibrary();if(box.current)return box.current;const raw=localStorage.getItem(localDraftPrefix+draftKey),value=raw?JSON.parse(raw):null;return validLibraryDraft(value)?value:null;}catch{return null;}}
-function workName(d=state){return String(d.libraryName||d.title||'未命名文集').slice(0,100);}
-function ensureWorkId(d){if(!d.libraryId)d.libraryId=libraryId();return d;}
-function workSnapshot(){
- const d=structuredClone(state);d.activeGrouping=grouping;d.lastView=view;d.lastIndex=index;return ensureWorkId(d);
-}
-function sameActive(saved,expected){return !saved?.libraryId||saved.libraryId===expected;}
-function staleWorkError(){return Error('另一标签页已切换文集。为防止覆盖，请先导出本页稿件，再刷新后继续编辑。');}
-function writeLocalDraft(d=state){
- try{
-  const box=localLibrary(),saved=box.current||readLocalDraft();
-  if(!sameActive(saved,d.libraryId))throw staleWorkError();
-  if(box.current){localStorage.setItem(localLibraryKey(),JSON.stringify({version:2,current:d,archives:box.archives}));}
-  else{localStorage.setItem(localDraftPrefix+draftKey,JSON.stringify(d));}
-  return true;
- }catch(e){$('status').textContent=e.message?.includes('另一标签页')?e.message:'本机保存失败，请导出备份';return false;}
-}
+function readLocalDraft(){try{const raw=localStorage.getItem(localDraftPrefix+draftKey),value=raw?JSON.parse(raw):null;return value&&Array.isArray(value.entries)?value:null;}catch{return null;}}
+function writeLocalDraft(){try{const raw=JSON.stringify(state);if(raw.length>3800000)return false;localStorage.setItem(localDraftPrefix+draftKey,raw);return true;}catch{return false;}}
 function persist(track=true){
  state.activeGrouping=grouping;state.lastView=view;state.lastIndex=index;
- ensureWorkId(state);
  if(track)recordHistory();
- if(libraryBusy)return;
- const source=state,d=workSnapshot(),key=draftKey;
- if(!db){if(writeLocalDraft(d))$('status').textContent='已保存至本机浏览器';return;}
- try{
-  const tx=db.transaction('drafts','readwrite'),store=tx.objectStore('drafts'),q=store.get(key);
-  let stale=false;
-  q.onsuccess=()=>{try{if(!sameActive(q.result,d.libraryId)){stale=true;tx.abort();return;}store.put(d,key);}catch{try{tx.abort();}catch{}}};
-  tx.oncomplete=()=>{if(state===source)$('status').textContent='已保存至此浏览器';};
-  tx.onabort=tx.onerror=()=>{if(state===source)$('status').textContent=stale?staleWorkError().message:'本机保存失败，请导出备份';};
- }catch{$('status').textContent='本机保存失败，请导出备份';}
+ if(!db){$('status').textContent=writeLocalDraft()?'已保存至本机浏览器':'草稿仅保存在当前页面';return;}
+ const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(state,draftKey);
+ tx.oncomplete=()=>{$('status').textContent='已保存至此浏览器';writeLocalDraft();};
+ tx.onerror=()=>{$('status').textContent=writeLocalDraft()?'已保存至本机浏览器':'草稿保存失败';};
 }
 function isFlowTemplate(key=state.template){return key==='chronicle'||key==='editorial';}
 function flowKey(){return state.template==='editorial'?'editorial':'chronicle';}
@@ -5485,7 +5449,6 @@ for(const key of ['iridescence','relief','particles','dispersion']){
 }
 
 function render(){
- const label=$('current-work-name');if(label){label.textContent=workName();label.title='当前文集：'+workName();}
  if(state.template==='kmag')state.template='kcollage';
  plumControls();kmagControls();filmControls();abControls();
 
@@ -5871,7 +5834,7 @@ function importDialog(){
  $('restore-from-import').onclick=restoreDraftDialog;
 }
 function restoreDraftDialog(){
- dialog('恢复可编辑文集','<p>选择之前导出的可编辑文集 HTML。导入会建立一份独立文集，当前文集自动保存，不会被覆盖。</p><label>选择可编辑文集<input id="restore-file" type="file" accept=".html,.htm,text/html" required></label><label style="display:flex;align-items:center;gap:8px"><input id="restore-confirm" type="checkbox" style="width:auto">确认导入为独立文集（保留当前文集）</label>','恢复文集',async()=>{
+ dialog('恢复可编辑文集','<p>在原设备选择「导出成品 → 可编辑文集 HTML」，将文件传到此设备，再选择该文件。恢复前会自动备份当前文集。</p><label>选择可编辑文集<input id="restore-file" type="file" accept=".html,.htm,text/html" required></label><label style="display:flex;align-items:center;gap:8px"><input id="restore-confirm" type="checkbox" style="width:auto">确认恢复（自动备份当前草稿）</label>','恢复文集',async()=>{
   if(!$('restore-confirm').checked)throw Error('请确认恢复文集。');
   const file=$('restore-file').files[0];if(!file)throw Error('请选择文集文件。');
   const raw=await file.text();
@@ -5880,8 +5843,15 @@ function restoreDraftDialog(){
   if(!node?.textContent.trim())throw Error('该文件没有保存文集数据，请在原设备导出「可编辑文集 HTML」。');
   const payload=JSON.parse(node.textContent),data=payload?.state;
   if(!data||!Array.isArray(data.entries)||!data.entries.length||!data.entries.every(e=>e&&Number.isInteger(e.month)&&e.month>=0&&e.month<12&&typeof e.title==='string'&&typeof e.body==='string'&&Array.isArray(e.photos)))throw Error('文集数据格式不正确。');
-  await libraryCreate(data,String(data.libraryName||data.title||file.name.replace(/\.html?$/i,'')),payload.index,payload.view);
-  toast('已导入独立文集，原文集已保存。');
+  await archiveBackupCurrent();
+  state=normalizeSignatureDraft(migrateJournalGeometry(migrateDraft(structuredClone(data))));
+  if(!templates[state.template])state.template='gallery';
+  state.styles??={};state.fonts??={};state.picks??={};
+  category=templates[state.template][1];grouping=Object.hasOwn(labelGroup,state.activeGrouping)?state.activeGrouping:'month';
+  index=clamp(Number(payload.index)||0,0,state.entries.length-1);view=['cover','chapter','long','poster','summary','toc'].includes(payload.view)?payload.view:'long';
+  pictureIndex=0;selectedFree=-1;annualFit=false;mobileZoom=1;
+  await Promise.allSettled(Object.entries(state.fonts).map(([k,v])=>loadFont(k,v)));
+  await prime();commit();mobileViewport.scrollTop=0;toast('已恢复文集，图片、字体与版式设置已载入。');
  });
 }
 function png(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('生成图片失败。')),'image/png'));}
@@ -6123,7 +6093,16 @@ $('font-file').onchange=async event=>{
   await loadFont(key,record);state.fonts[key]=record;styling({heading:key});toast('字体已加入，可分别用于标题和正文。');
  }catch{toast('浏览器无法读取这款字体。');}
 };
-$('blank').onclick=()=>newWorkDialog();
+$('blank').onclick=()=>{
+ const reset=()=>{
+  const prev=state;state=draft(false);
+  Object.assign(state,{fonts:prev.fonts,styles:prev.styles,template:prev.template,annualPaper:prev.annualPaper,annualLeaf:prev.annualLeaf,watermark:prev.watermark||'',watermarkOpacity:prev.watermarkOpacity??35});
+  state.previewSample=false;grouping='month';index=0;pictureIndex=0;view='chapter';annualFit=false;category=templates[state.template][1];
+  commit();$('sheet').scrollTop=0;
+ };
+ if(annualIsExample()){reset();return;}
+ dialog('新建空白文集','<p>新建会替换此浏览器里当前的篇目、照片和寄语。</p>','新建文集',reset);
+};
 $('annual-export').onclick=()=>exportDialog('long');
 $('annual-fit').onclick=()=>{annualFit=!annualFit;mobileZoom=1;renderCanvas();$('sheet').scrollTop=0;mobileViewport.scrollTop=0;mobileViewport.scrollLeft=0;};
 $('sample-toggle').onclick=()=>{state.previewSample=annualIsExample()?false:true;commit();};
@@ -6341,14 +6320,14 @@ async function start(){
   }
   $('status').textContent=saved?'已读取此浏览器草稿':local?'已读取本机草稿':embedded?'已打开可编辑文集':'编辑后自动保存';
  }catch{const local=readLocalDraft();if(local){state=local;if(['cover','chapter','long','poster','summary','toc'].includes(local.lastView))view=local.lastView;if(Number.isInteger(local.lastIndex))index=local.lastIndex;}$('status').textContent=local?'已读取本机草稿':'草稿仅保存在当前页面';}
- state=ensureWorkId(normalizeSignatureDraft(migrateJournalGeometry(migrateDraft(state))));
+ state=normalizeSignatureDraft(migrateJournalGeometry(migrateDraft(state)));
  if(state.previewSample===undefined&&!state.demo)state.previewSample=false;state.kmagEffects={iridescence:100,relief:38,particles:35,dispersion:8,...(state.kmagEffects||{})};
  if(state.template==='kstory')state.template='journal';if(!templates[state.template])state.template='gallery';
  category=templates[state.template][1];
  grouping=Object.hasOwn(labelGroup,state.activeGrouping)?state.activeGrouping:'month';syncLabels();
  index=clamp(index,0,state.entries.length-1);
  await Promise.allSettled(Object.entries(state.fonts).map(([key,record])=>loadFont(key,record)));
- await Promise.all([prime(),getImage(demoImage).ready,...Array.from({length:6},(_,i)=>getImage(peSticker(i)).ready)]);libraryReady=true;historyBase=snapshot();updateHistoryButtons();render();persist(false);
+ await Promise.all([prime(),getImage(demoImage).ready,...Array.from({length:6},(_,i)=>getImage(peSticker(i)).ready)]);historyBase=snapshot();updateHistoryButtons();render();
 }
 $('effect').onchange=e=>{const p=state.entries[index].photos[pictureIndex];if(p){p.effect=e.target.value;commit();}};
 $('grid-diy').onclick=()=>dialog('田字格 DIY','<label>格子尺寸<input id="cell-size" type="number" min="18" max="44" value="'+(style('grid').cell||27)+'"></label><label>纸张颜色<input id="grid-paper" type="color" value="'+style('grid').background+'"></label><label>文字颜色<input id="grid-ink" type="color" value="'+style('grid').ink+'"></label><label>格线颜色<input id="grid-color" type="color" value="'+(style('grid').gridColor||style('grid').ink)+'"></label><label>辅助线<select id="cross"><option value="yes" '+(style('grid').cross!==false?'selected':'')+'>田字格</option><option value="no" '+(style('grid').cross===false?'selected':'')+'>方格</option></select></label>','应用',()=>{state.template='grid';category='手稿';styling({background:$('grid-paper').value,ink:$('grid-ink').value,pair:-1,gridColor:$('grid-color').value,cell:clamp(Number($('cell-size').value)||27,18,44),cross:$('cross').value==='yes'});});
@@ -6993,135 +6972,73 @@ async function workCropDialog(hit){
  syncMode();
 }
 
-
-// A work library uses the existing account's active-draft key and archive key.
-// Switching commits the outgoing work, the incoming work and the remaining list together.
-function archiveIds(list){
- return list.map((r,i)=>({...r,id:r.id||('legacy-'+String(r.at||0)+'-'+i)}));
-}
+let demoArchiveMemory=[];
+const archiveKey=()=>draftKey+':named-archives';
 async function archiveRead(){
- if(db){const saved=await new Promise((resolve,reject)=>{const q=db.transaction('drafts').objectStore('drafts').get(archiveKey());q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});if(saved!==undefined)return archiveIds(saved);}
- return archiveIds(localLibrary().archives);
+ if(db){return await new Promise((resolve,reject)=>{const q=db.transaction('drafts').objectStore('drafts').get(archiveKey());q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error);});}
+ try{const raw=localStorage.getItem('suimo:'+archiveKey());return raw?JSON.parse(raw):demoArchiveMemory;}catch{return demoArchiveMemory;}
 }
-function recordFor(d,name=workName(d),id=d.libraryId||libraryId(),i=d.lastIndex||0,v=d.lastView||'long'){
- const copy=structuredClone(d);copy.libraryId=id;
- // An archive's explicit name is independent of its cover title.
- if(name!==String(copy.title||'未命名文集')||copy.libraryName)copy.libraryName=name;else delete copy.libraryName;
- return {id,name,at:Date.now(),state:copy,index:i,view:v};
+async function archiveWrite(a,allowVolatile=true){
+ if(db){await new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(a,archiveKey());tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});return true;}
+ try{localStorage.setItem('suimo:'+archiveKey(),JSON.stringify(a));return true;}catch{if(allowVolatile)demoArchiveMemory=a;return false;}
 }
-function currentRecord(d=workSnapshot()){return recordFor(d,workName(d),d.libraryId,index,view);}
-function prepareWork(record){
- const d=ensureWorkId(normalizeSignatureDraft(migrateJournalGeometry(migrateDraft(structuredClone(record.state)))));
- d.libraryId=record.id||libraryId();
- if(record.name!==String(d.title||'未命名文集')||d.libraryName)d.libraryName=record.name||workName(d);else delete d.libraryName;
- d.styles??={};d.fonts??={};d.picks??={};
- if(d.template==='kstory')d.template='journal';if(!templates[d.template])d.template='editorial';
- d.activeGrouping=Object.hasOwn(labelGroup,d.activeGrouping)?d.activeGrouping:'month';
- d.lastIndex=clamp(Number(record.index)||0,0,d.entries.length-1);
- d.lastView=['cover','chapter','long','poster','summary','toc'].includes(record.view)?record.view:'long';
- return d;
+
+async function archiveBackupCurrent(){
+ const list=await archiveRead();
+ const record={name:(state.title||'未命名文集')+' · 恢复前备份',at:Date.now(),state:structuredClone(state),index,view};
+ record.state.activeGrouping=grouping;
+ if(!await archiveWrite([record,...list],false))throw Error('本机存储不足或不可用。未覆盖当前文集，请先导出可编辑 HTML。');
 }
-async function libraryMutate(fn){
- if(!libraryReady)throw Error('文集正在加载，请稍后再试。');
- if(libraryBusy)throw Error('正在保存文集，请稍候。');
- libraryBusy=true;
- const outgoing=workSnapshot(),key=draftKey,ak=archiveKey();
- try{
-  let result;
-  const change=(saved,list)=>{
-   if(!sameActive(saved,outgoing.libraryId))throw staleWorkError();
-   const r=fn(outgoing,archiveIds(list));
-   if(!validLibraryDraft(r.current)||!Array.isArray(r.archives))throw Error('文集数据不完整。');
-   return r;
-  };
-  if(db){
-   result=await new Promise((resolve,reject)=>{
-    const tx=db.transaction('drafts','readwrite'),store=tx.objectStore('drafts');
-    const a=store.get(key),b=store.get(ak);let ready=0,output,error;
-    const finish=()=>{if(++ready!==2)return;try{const local=(a.result===undefined||b.result===undefined)?localLibrary():null;output=change(a.result??local?.current??readLocalDraft(),b.result??local?.archives??[]);store.put(output.current,key);store.put(output.archives,ak);}catch(e){error=e;tx.abort();}};
-    a.onsuccess=finish;b.onsuccess=finish;
-    tx.oncomplete=()=>resolve(output);tx.onabort=()=>reject(error||tx.error||Error('本机存储不足或不可用。当前文集未切换，请先导出备份。'));
-   });
-  }else{
-   const local=localLibrary();
-   result=change(local.current||readLocalDraft(),local.archives);
-   try{localStorage.setItem(localLibraryKey(),JSON.stringify({version:2,current:result.current,archives:result.archives}));}
-   catch{throw Error('本机存储不足或不可用。当前文集未切换，请先导出备份。');}
-   try{localStorage.removeItem(localDraftPrefix+key);}catch{}
-  }
-  $('status').textContent='已保存至本机浏览器';
-  return result;
- }finally{libraryBusy=false;}
-}
-async function activateWork(d){
- // Never carry undo history, selections or editor overlays across works.
- state=d;grouping=d.activeGrouping;index=d.lastIndex;view=d.lastView;category=templates[d.template][1];pictureIndex=0;
- placingNote=false;selectedFree=-1;selectedTextfall=-1;selectedTextfallKey='';annualFit=false;mobileZoom=1;
- hideInline();closeCanvasMenu();$('textfall-close').click();syncLabels();
- undoStack.length=0;redoStack.length=0;historyBase=snapshot();updateHistoryButtons();
- await Promise.allSettled(Object.entries(state.fonts).map(([k,r])=>loadFont(k,r)));
- await prime();render();mobileViewport.scrollTop=0;mobileViewport.scrollLeft=0;
-}
-async function libraryCreate(data,name,i=0,v='chapter'){
- const id=libraryId(),record=recordFor(data,name,id,i,v),next=prepareWork(record);
- const r=await libraryMutate((out,list)=>({current:next,archives:[currentRecord(out),...list]}));
- await activateWork(r.current);
-}
-async function libraryOpen(id){
- const r=await libraryMutate((out,list)=>{
-  const record=list.find(a=>a.id===id);if(!record)throw Error('此文集已移动或删除，请重新打开文集列表。');
-  return {current:prepareWork(record),archives:[currentRecord(out),...list.filter(a=>a.id!==id)]};
- });
- await activateWork(r.current);
-}
-async function libraryAddReceived(record){
- const r={...record,id:libraryId()};r.state={...r.state,libraryId:r.id};
- await libraryMutate((out,list)=>({current:out,archives:[r,...list]}));
- return r;
-}
-function newWorkDialog(){
- mobileClose();
- dialog('新建空白文集','<p class="muted">当前「'+esc(workName())+'」会先保存到我的文集。新文集没有旧文字、照片、署名或图层。</p><label>文集名称<input id="new-work-name" maxlength="100" placeholder="例如：角色文集 · 2027" value="未命名文集"></label><label class="work-check"><input id="new-work-theme" type="checkbox"> 沿用当前版式与字体（不复制作品内容）</label>','新建并打开',async()=>{
-  const name=$('new-work-name').value.trim()||'未命名文集',fresh=draft(false);
-  if($('new-work-theme').checked){fresh.template=state.template;fresh.styles=Object.fromEntries(Object.entries(state.styles).map(([key,value])=>[key,Object.fromEntries(Object.entries(value).filter(([k,v])=>typeof v==='string'&&(/^#[0-9a-f]{3,8}$/i.test(v)||['heading','body'].includes(k))))]));fresh.fonts=structuredClone(state.fonts);}
-  fresh.previewSample=false;fresh.activeGrouping='month';
-  await libraryCreate(fresh,name,0,'chapter');toast('已新建空白文集，原文集已保存');
- });
+
+async function archiveApply(a){
+ state=normalizeSignatureDraft(migrateJournalGeometry(migrateDraft(structuredClone(a.state))));
+ state.styles??={};state.fonts??={};state.picks??={};
+ if(!templates[state.template])state.template='editorial';
+ category=templates[state.template][1];grouping=Object.hasOwn(labelGroup,state.activeGrouping)?state.activeGrouping:'month';index=clamp(a.index||0,0,state.entries.length-1);view=a.view||'long';pictureIndex=0;
+ await Promise.allSettled(Object.entries(state.fonts).map(([k,r])=>loadFont(k,r)));await prime();commit();
 }
 async function archiveDialog(){
- mobileClose();let a;
- try{a=await archiveRead();}catch(e){dialog('我的文集','<p>'+esc(e.message||'无法读取本机文集，请勿清除浏览器数据。')+'</p>','完成',()=>{});return;}
- dialog('我的文集','<div class="work-current"><div><span class="work-kicker">正在编辑 · 自动保存</span><b>'+esc(workName())+'</b><small>'+esc(state.title&&state.title!==workName()?'封面标题：'+state.title:templates[state.template][0])+'</small></div><button type="button" id="archive-rename-current">重命名</button></div>'+
- '<div class="controls work-actions"><button type="button" class="primary" id="archive-new">＋ 新建空白文集</button><button type="button" id="archive-save-current">保存当前</button></div>'+
- '<h3>另存为独立副本</h3><div class="controls"><input id="archive-name" maxlength="100" value="'+esc(workName()+' · 副本')+'" placeholder="副本名称"><button type="button" id="archive-save">另存为副本</button></div>'+
- '<h3>其他文集 <span class="muted">（'+a.length+' 份）</span></h3>'+
- (a.length?a.map((r,i)=>'<div class="archive-row"><div class="work-name"><b>'+esc(r.name||workName(r.state))+'</b><small>'+esc(new Date(r.at||Date.now()).toLocaleString())+'</small></div><div class="controls"><button type="button" data-archive-load="'+i+'">打开</button><button type="button" data-archive-rename="'+i+'">重命名</button><button type="button" data-archive-delete="'+i+'">删除</button></div></div>').join(''):'<p class="muted">暂无其他文集。新建、导入或另存副本后，会显示在这里。</p>')+
- '<h3>跨设备与备份</h3><div class="controls"><button type="button" id="archive-pair">设备互传 · 扫码</button><button type="button" id="archive-export">导出当前可编辑文集 HTML</button><button type="button" id="archive-import">导入另一份文集</button></div><div class="archive-privacy"><b>我的文集</b><p>每份文集独立保存在当前浏览器，编辑自动保存。可以新建空白文集、另存为副本，也可以从下方打开其他文集继续编辑。清除站点数据可能丢失作品，请定期导出可编辑 HTML。设备互传只发送当前打开的文集，不是云同步。</p></div><a id="publication-file" hidden></a>','完成',()=>{});
- const run=fn=>async()=>{if(libraryBusy)return;const controls=[...$('dialog-body').querySelectorAll('button'),$('submit')];controls.forEach(b=>b.disabled=true);try{await fn();}catch(e){$('dialog-status').textContent=e.message||'保存失败';$('dialog-status').classList.add('dialog-error');}finally{controls.forEach(b=>b.disabled=false);}};
- $('archive-new').onclick=newWorkDialog;
- $('archive-save-current').onclick=run(async()=>{await libraryMutate((out,list)=>({current:out,archives:list}));$('dialog-status').textContent='当前文集已保存。';});
- $('archive-save').onclick=run(async()=>{const name=$('archive-name').value.trim()||workName()+' · 副本';await libraryMutate((out,list)=>({current:out,archives:[recordFor(out,name,libraryId(),index,view),...list]}));await archiveDialog();$('dialog-status').textContent='已另存独立副本。';});
- function rename(id){
-  const current=id===null,r=current?null:a.find(x=>x.id===id);
-  dialog('重命名文集','<p class="muted">只修改文集列表名称，不改动封面标题或原文。</p><label>文集名称<input id="work-rename" maxlength="100" value="'+esc(current?workName():r.name)+'"></label>','保存',async()=>{
-   const name=$('work-rename').value.trim();if(!name)throw Error('请输入文集名称。');
-   const res=await libraryMutate((out,list)=>{
-    if(current){out.libraryName=name;return {current:out,archives:list};}
-    if(!list.some(x=>x.id===id))throw Error('此文集已移动或删除。');
-    return {current:out,archives:list.map(x=>x.id===id?{...x,name,state:{...x.state,libraryName:name}}:x)};
-   });
-   if(current){state.libraryName=res.current.libraryName;historyBase=snapshot();render();}
-   await archiveDialog();return false;
-  });
- }
- $('archive-rename-current').onclick=()=>rename(null);
- for(const b of document.querySelectorAll('[data-archive-load]'))b.onclick=run(async()=>{await libraryOpen(a[+b.dataset.archiveLoad].id);$('dialog').close();toast('已切换文集，上一份已保存');});
- for(const b of document.querySelectorAll('[data-archive-rename]'))b.onclick=()=>rename(a[+b.dataset.archiveRename].id);
- for(const b of document.querySelectorAll('[data-archive-delete]'))b.onclick=run(async()=>{const r=a[+b.dataset.archiveDelete];if(!confirm('永久删除「'+r.name+'」？此操作不能撤回。建议先导出备份。'))return;await libraryMutate((out,list)=>({current:out,archives:list.filter(x=>x.id!==r.id)}));await archiveDialog();});
- $('archive-export').onclick=()=>setExportLink(editableFile(),filename(workName())+'-可编辑文集.html');
+ mobileClose();let a=await archiveRead();
+ const stamp=()=>new Date().toLocaleString();
+ const snapshot=(name)=>{const r={name,at:Date.now(),state:structuredClone(state),index,view};r.state.activeGrouping=grouping;return r;};
+ const renderRows=()=>a.length?a.map((r,i)=>'<div class="archive-row"><div><b>'+esc(r.name)+'</b><small>'+esc(new Date(r.at).toLocaleString())+'</small></div><div class="controls"><button type="button" data-archive-load="'+i+'">切换 / 恢复</button><button type="button" data-archive-copy="'+i+'">另存为副本</button><button type="button" data-archive-delete="'+i+'">删除</button></div></div>').join(''):'<p class="muted">还没有其他文集。可以先保存当前文集，或新建空白文集。</p>';
+ const html='<div class="archive-privacy"><b>我的文集</b><p>每份文集独立保存在此浏览器，编辑当前文集时自动保存。你可以新建空白文集、保存多个版本，或切换到其他文集继续编辑。清除浏览器站点数据可能导致作品丢失，请定期导出可编辑 HTML。设备互传不是云端同步。</p></div>'+
+ '<div class="archive-current"><small>当前正在编辑</small><b>'+esc(state.title||'未命名文集')+'</b><span>当前文集 · 自动保存</span></div>'+
+ '<div class="controls archive-primary-actions"><input id="archive-name" maxlength="100" value="'+esc(state.title||'未命名文集')+'" placeholder="给这份文集命名"><button type="button" id="archive-new-blank" class="primary">＋ 新建空白文集</button><button type="button" id="archive-save">保存当前文集</button><button type="button" id="archive-copy-current">另存为副本</button></div>'+
+ '<h3>我的文集存档</h3><div class="archive-list">'+renderRows()+'</div>'+
+ '<h3>跨设备使用</h3><div class="controls"><button type="button" id="archive-pair">设备互传 · 扫码</button><button type="button" id="archive-export">导出可编辑 HTML</button><button type="button" id="archive-import">导入另一设备的文集</button></div><p class="muted">作品保存在当前浏览器；同一账号的两台设备可通过扫码配对互传，不是离线云同步。</p><a id="publication-file" hidden></a>';
+ dialog('我的文集',html,'完成',()=>{});
+ const run=fn=>async()=>{try{await fn();}catch(e){const st=$('dialog-status');if(st){st.textContent=e.message;st.classList.add('dialog-error');}}};
+ const saveRecord=async(name)=>{const list=await archiveRead();const record=snapshot(name);if(!await archiveWrite([record,...list],false))throw Error('浏览器存储空间不足或不可用。请先导出可编辑 HTML，再清理空间。');};
+ $('archive-save').onclick=run(async()=>{await saveRecord($('archive-name')?.value?.trim()||state.title||'未命名文集');await archiveDialog();});
+ $('archive-copy-current').onclick=run(async()=>{const base=state.title||'未命名文集';await saveRecord(base+' · 副本 '+new Date().toLocaleString());await archiveDialog();});
+ $('archive-new-blank').onclick=run(async()=>{
+   await saveRecord((state.title||'未命名文集')+' · 新建前存档');
+   const prev=state;state=draft(false);
+   Object.assign(state,{fonts:prev.fonts,styles:prev.styles,template:prev.template,annualPaper:prev.annualPaper,annualLeaf:prev.annualLeaf,watermark:prev.watermark||'',watermarkOpacity:prev.watermarkOpacity??35});
+   state.title='未命名文集';state.previewSample=false;grouping='month';index=0;pictureIndex=0;view='chapter';annualFit=false;category=templates[state.template][1];
+   commit();$('dialog').close();$('sheet').scrollTop=0;
+ });
+ for(const b of document.querySelectorAll('[data-archive-load]'))b.onclick=run(async()=>{
+   const target=a[+b.dataset.archiveLoad];if(!target)return;
+   if(!confirm('切换到「'+target.name+'」？当前文集会先自动存档。'))return;
+   await archiveBackupCurrent();await archiveApply(target);$('dialog').close();
+ });
+ for(const b of document.querySelectorAll('[data-archive-copy]'))b.onclick=run(async()=>{
+   const target=a[+b.dataset.archiveCopy];if(!target)return;
+   const copy=structuredClone(target);copy.name=target.name+' · 副本 '+new Date().toLocaleString();copy.at=Date.now();
+   if(!await archiveWrite([copy,...await archiveRead()],false))throw Error('浏览器存储空间不足，无法另存副本。');
+   await archiveDialog();
+ });
+ for(const b of document.querySelectorAll('[data-archive-delete]'))b.onclick=run(async()=>{
+   if(confirm('删除「'+a[+b.dataset.archiveDelete]?.name+'」？此操作不可撤销。')){await archiveWrite(a.filter((_,i)=>i!==+b.dataset.archiveDelete));await archiveDialog();}
+ });
+ $('archive-export').onclick=()=>setExportLink(editableFile(),filename(state.title||'岁末手帖')+'-可编辑文集.html');
  $('archive-import').onclick=restoreDraftDialog;$('archive-pair').hidden=!pairAvailable();$('archive-pair').onclick=pairDialog;
 }
 $('archive-open').onclick=archiveDialog;$('archive-mobile').onclick=archiveDialog;
+
+
 
 
 // Account-scoped, temporary WSS relay. The code never leaves either browser.
@@ -7535,8 +7452,10 @@ async function pairMessage(c,data){
   if(a?.format!=='suimo-device-v1'||!d||!Array.isArray(d.entries)||!d.entries.length||!d.entries.every(e=>e&&Number.isInteger(e.month)&&e.month>=0&&e.month<12&&typeof e.title==='string'&&typeof e.body==='string'&&Array.isArray(e.photos)))throw Error('文集格式不正确。');
   pairLive(c);
   try{
-   let rec={name:workName(d).slice(0,80)+' · 设备接收',at:Date.now(),state:d,index:Math.max(0,Number(a.index)||0),view:['cover','chapter','long','poster','summary','toc'].includes(a.view)?a.view:'long'};
-   try{rec=await libraryAddReceived(rec);}catch{throw Error('浏览器无法持久保存此文集，请检查存储空间或浏览器权限。');}
+   const list=await archiveRead();if(list.length>=12)throw Error('本机存档已满，请先清理或导出旧存档。');
+   const rec={name:(String(d.title||'未命名文集').slice(0,80))+' · 设备接收',at:Date.now(),state:d,index:Math.max(0,Number(a.index)||0),view:['cover','chapter','long','poster','summary','toc'].includes(a.view)?a.view:'long'};
+   let durable=false;try{durable=await archiveWrite([rec,...list],false);}catch{}
+   if(!durable)throw Error('浏览器无法持久保存此文集，请检查存储空间或浏览器权限。');
    pairLive(c);c.receivedRecord=rec;c.done=true;clearTimeout(c.timer);pairStatus(c,'接收成功！已保存到本机。点击下方按钮即可打开，原工作稿会先备份。');
    $('pair-back').hidden=false;
    if(c.ws.readyState===WebSocket.OPEN)try{await pairEncryptedSend(c,JSON.stringify({type:'saved',sha:c.header.sha}));}catch{pairStatus(c,'文集已保存，但发送端可能未收到确认。可直接打开接收文集。');}
@@ -7605,7 +7524,7 @@ function pairDialog(invite=null){
  $('pair-copy').onclick=()=>pairCopy($('pair-code').textContent);
  $('pair-copy-link').onclick=()=>pairCopy($('pair-link').value,$('pair-link'));
  $('pair-retry').onclick=()=>pairDialog();
- $('pair-back').onclick=async()=>{const rec=pair?.receivedRecord;if(!rec)return;try{await libraryOpen(rec.id);pairStop();$('dialog').close();toast('已打开接收文集，原文集已保存');}catch(e){$('pair-status').textContent=e.message+' 接收到的文集仍保存在本机存档中。';}};
+ $('pair-back').onclick=async()=>{const rec=pair?.receivedRecord;if(!rec)return;try{await archiveBackupCurrent();pairStop();$('dialog').close();await archiveApply(rec);toast('已打开接收文集，原工作稿已备份');}catch(e){$('pair-status').textContent=e.message+' 接收到的文集仍保存在本机存档中。';}};
  if(invite?.code&&['send','receive'].includes(invite.role)){$('pair-input').value=pairTicket(invite.role,invite.code);void pairJoin();}
 }
 let pairAuthReady=false;
