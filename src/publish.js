@@ -13,6 +13,15 @@ function chronicleLines(text,w,size,ff,bold){
   let row='',width=0;for(const c of Array.from(p)){let cw=widths.get(c);if(cw===undefined){cw=chronicleMeasure.measureText(c).width;widths.set(c,cw);}if(row&&width+cw>w){if(/^[，。！？；：、）》」』】”’]/u.test(c)){lines.push(row+c);row='';width=0;continue;}lines.push(row);row='';width=0;}row+=c;width+=cw;}if(row||!p)lines.push(row);
  }return lines;
 }
+function editorialParagraphs(body){
+ const chunks=[];
+ for(const para of String(body??'').split(/\r\n|\n|\r/)){
+  if(para.length<=155){chunks.push(para);continue;}
+  let part='';const chars=Array.from(para);for(let i=0;i<chars.length;i++){const ch=chars[i];part+=ch;if(part.length>=100&&(/[。！？；”’」』】]/u.test(ch)||part.length>=240)&&!/[，。！？；：、）》」』】”’]/u.test(chars[i+1]||'')){chunks.push(part);part='';}}
+  if(part)chunks.push(part);
+ }
+ return chunks.length?chunks:[''];
+}
 function chroniclePlan(mode,i=index,editing=false,ids=null){
  const s=chronicleStyle(),f=face(flowKey()),ops=[],hits=[],breaks=[],M=flowKey()==='editorial'?112:82,R=W-M,X=238,CW=R-X;
  const editorial=flowKey()==='editorial',scope=flowKey()+'|'+mode+'|'+(mode==='chapter'?i:'all');let y=60;
@@ -20,11 +29,11 @@ function chroniclePlan(mode,i=index,editing=false,ids=null){
  const line=(x,yy,w,color=s.accent,h=2)=>rect(x,yy,w,h,color);
  const txt=(t,x,yy,size,ff,color,bold=false,align='left')=>{if(t)ops.push({kind:'text',t,x,y:yy,size,ff,color,bold,align});};
  const gap=n=>{y+=n;breaks.push(y);};
- function label(id,t,x,yy,w,size,color=s.accent,bold=false,align='left',ff=f.heading){
-  const key=scope+'|'+id+'|0',r=state.editableLabels?.[key]||{},value=Object.hasOwn(r,'text')?r.text:String(t??''),z=r.size||size,faceName=r.font?family(r.font):ff;
+ function label(id,t,x,yy,w,size,color=s.accent,bold=false,align='left',ff=f.heading,classification=null){
+  const key=scope+'|'+id+'|0',r=classification?classificationStyle(classification):(state.editableLabels?.[key]||{}),value=classification?String(t??''):(Object.hasOwn(r,'text')?r.text:String(t??'')),z=r.size||size,faceName=r.font?family(r.font):ff;
   const a=area(x+(r.x||0),yy+(r.y||0),w,Math.max(z*1.4,28));
   const ls=chronicleLines(value,w,z,faceName,bold);ls.forEach((l,j)=>txt(l,a.x+(align==='right'?w:align==='center'?w/2:0),a.y+j*z*1.25,z,faceName,r.color||color,bold,align));a.h=Math.max(a.h,ls.length*z*1.25);
-  if(editing)hits.push({kind:'marginLabel',labelKey:key,original:String(t??''),text:value,defaultText:String(t??''),labelStyle:{size,color,font:ff,bold},matrix:[1,0,0,1],a,movable:!!value,...(['author','footer-author'].includes(id)?{summaryAction:'signature'}:{})});
+  if(editing)hits.push(classification?classificationHit(classification,a,[1,0,0,1],{size,color,font:ff,bold},value):{kind:'marginLabel',labelKey:key,original:String(t??''),text:value,defaultText:String(t??''),labelStyle:{size,color,font:ff,bold},matrix:[1,0,0,1],a,movable:!!value,...(['author','footer-author'].includes(id)?{summaryAction:'signature'}:{})});
   return a.h;
  }
  function flow(kind,value,x,w,base,ii,opts={}){
@@ -42,12 +51,20 @@ function chroniclePlan(mode,i=index,editing=false,ids=null){
   if(editing)hits.push({kind,i:ii,a:area(x+dx,start+dy,w,Math.max(lh,y-start)),chronicle:true});
   gap(opts.pad??12);
  }
- function photo(p,j,ii,x,w,forced=false){
-  const im=getImage(p.src).image,ratio=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1;
-  const hidden=p.hiddenIn?.[flowKey()+'-'+mode];
-  const local=p[flowKey()]||{},ww=Math.min(w*clamp(Number(local.width)||100,15,100)/100,1050*ratio),hh=ww/ratio,ax=x+(local.align==='left'?0:local.align==='right'?w-ww:(w-ww)/2);
-  const a=area(ax,y,ww,hh);if(!hidden)ops.push({kind:'photo',p,a});
-  if(editing&&!hidden)hits.push({kind:forced?'title':'photo',i:ii,photo:j,a,chronicle:true});gap(hh+24);
+
+ function photo(p,j,ii,x,w,forced=false,defaults={}){
+  const hidden=p.hiddenIn?.[flowKey()+'-'+mode];if(hidden)return;
+  const local=p[flowKey()]||{},im=getImage(local.view?.original&&p.cropOriginal?p.cropOriginal:p.src).image,ratio=(im.naturalWidth||1)/(im.naturalHeight||1);
+  const width=local.frameW??(w*clamp(Number(local.width??defaults.width??100),15,100)/100);
+  const ww=clamp(width,Math.min(40,w),w),hh=clamp(local.frameH>0?local.frameH:ww/ratio,32,6000);
+  const align=local.align||defaults.align||'center',base=x+(align==='left'?0:align==='right'?w-ww:(w-ww)/2);
+  const ax=clamp(base+(Number(local.offsetX)||0),x,x+w-ww);
+  gap(clamp(Number(local.spaceBefore??defaults.before??0),0,1200));
+  const a=area(ax,y,ww,hh),q={...p,...(local.view||{}),editorialTone:local.tone||'original'};
+  if(local.view?.original&&p.cropOriginal)q.src=p.cropOriginal;
+  ops.push({kind:'photo',p:q,a});
+  if(editing)hits.push({kind:forced?'title':'photo',i:ii,photo:j,a,chronicle:true,flowBase:{x,w},flowAnchor:defaults.anchor??0});
+  gap(hh+clamp(Number(local.spaceAfter??defaults.after??28),0,1200));
  }
  function cover(){
   label('edition','YEARLY  /  CHRONICLE',M,y,500,18,s.ink,true);label('year',String(state.year),R-220,y,220,24,s.accent,true,'right');gap(42);line(M,y,R-M,s.ink,2);gap(34);
@@ -61,7 +78,7 @@ function chroniclePlan(mode,i=index,editing=false,ids=null){
  function chapter(ii,n){
   const e=state.entries[ii];if(!e)return;
   line(M,y,R-M,opacity(s.accent,.4));gap(34);
-  label('number-'+ii,num(n),M,y,130,68,opacity(s.accent,.35),true);label('month-'+ii,calendarMonths[e.month],M,y+92,140,24,s.ink,true);label('category-'+ii,e.role||'',M,y+133,140,20,s.accent);
+  label('number-'+ii,num(n),M,y,130,68,opacity(s.accent,.35),true);const gh=label('month-'+ii,chapterCaption(ii),M,y+92,140,24,s.ink,true,'left',f.heading,classificationMeta(ii,'flow-classification'));let sidebarBottom=y+92+gh;if(grouping!=='role')sidebarBottom+=10+label('category-'+ii,e.role||'',M,sidebarBottom+10,140,20,s.accent);
   label('chapter-'+ii,'RECORD  /  '+num(n),X,y,CW,17,s.accent,true);gap(36);
   if(e.titlePng?.src)photo(e.titlePng,-1,ii,X,CW,true);else if(!e.noTitle&&!e.hideTitle)flow('title',titleFor(ii),X,CW,54,ii,{align:'left',pad:14});
   line(X,y,82,s.accent,3);label('part-'+ii,'TEXT  /  RECORD',X+100,y-8,CW-100,16,s.accent);gap(37);
@@ -74,73 +91,90 @@ function chroniclePlan(mode,i=index,editing=false,ids=null){
   if(mode==='chapter')for(const [j,note] of (e.notes||[]).entries()){
    const a=area(note.x,note.y,Math.min(352,W-note.x-18),130);ops.push({kind:'note',note,a,i:ii});if(editing)hits.push({kind:'note',i:ii,note:j,a,movable:true});
   }
+  if(y<sidebarBottom)gap(sidebarBottom-y);
   gap(42);
  }
 
+
  function editorialCover(){
-  const L=112,WW=W-224;
-  gap(22);
-  label('edition','YEARLY / CHRONICLE',L,y,640,19,s.accent,true);label('year',String(state.year),W-L-190,y,190,23,s.ink,false,'right');gap(43);
-  line(L,y,WW,opacity(s.ink,.42),2);gap(72);
-  flow('collection',state.title||'',L,WW,Number(s.chronicleHeading)||108,undefined,{align:'left',pad:16});
-  if(signatureName()){const h=label('author',signatureName(),L,y,WW,30,s.ink);gap(h+30);}
-  else gap(12);
-  line(L,y,96,s.accent,5);gap(45);
+  const L=100,WW=W-200,poetic=s.editorialVariant==='poetic';
+  gap(20);
+  label('edition','岁末手帖  /  '+(poetic?'PAPER & VERSE':'READING NOTES'),L,y,700,19,s.accent,true);
+  label('year',String(state.year),W-L-180,y,180,23,s.ink,false,'right');gap(44);
+  line(L,y,WW,opacity(s.ink,.48),2);gap(poetic?84:64);
+  if(!poetic){rect(L,y,8,100,s.accent);flow('collection',state.title||'',L+32,WW-32,Number(s.chronicleHeading)||108,undefined,{align:'left',pad:20});}
+  else flow('collection',state.title||'',L,WW,Number(s.chronicleHeading)||108,undefined,{align:'center',pad:20});
+  if(signatureName()){const h=label('author',signatureName(),L,y,WW,30,s.ink,false,poetic?'center':'left');gap(h+22);}
+  else gap(14);
+  if(poetic){line(W/2-42,y,84,s.accent,3);}else line(L+32,y,128,s.accent,4);
+  gap(56);
   if(state.quote||editing){
-   label('preface','引言 / PREFACE',L,y,WW,18,s.accent,true);gap(46);
-   flow('quote',state.quote||'',L+38,WW-76,Math.round((s.chronicleBody||42)*1.04),undefined,{color:s.accent,card:true,pad:25});
+   const qx=poetic?L+85:L+32,qw=poetic?WW-170:WW-64;
+   label('preface','序  /  PREFACE',qx,y,qw,20,s.accent,true,poetic?'center':'left');gap(45);
+   flow('quote',state.quote||'',qx,qw,Math.round((s.chronicleBody||38)*1.13),undefined,{color:s.accent,align:poetic?'center':'left',card:!poetic,pad:32});
   }
-  gap(54);
+  gap(64);
  }
  function editorialChapter(ii,n){
   const e=state.entries[ii];if(!e)return;
-  const L=112,WW=W-224;
-  line(L,y,WW,opacity(s.ink,.23),1);gap(48);
-  const h=label('number-'+ii,num(n)+' / '+calendarMonths[e.month],L,y,WW,23,s.accent,true);gap(h+23);
-  if(e.role){const h=label('category-'+ii,e.role,L,y,WW,23,s.accent);gap(h+20);}
+  const L=100,WW=W-200,poetic=s.editorialVariant==='poetic';
+  const BX=poetic?L+60:L+32,BW=poetic?WW-120:WW-64;
+  line(L,y,WW,opacity(s.ink,.26),1);gap(46);
+  const name=chapterCaption(ii),h=label('number-'+ii,name?num(n)+'  /  '+name:'',L,y,WW,24,s.accent,true,poetic?'center':'left',f.heading,classificationMeta(ii,'flow-classification'));gap(h+20);
+  if(e.role&&grouping!=='role'){const h=label('category-'+ii,e.role,L,y,WW,21,s.accent,false,poetic?'center':'right');gap(h+15);}
   if(e.titlePng?.src)photo(e.titlePng,-1,ii,L,WW,true);
-  else if(!e.noTitle&&!e.hideTitle)flow('title',titleFor(ii),L,WW,72,ii,{color:s.accent,align:'left',pad:28});
+  else if(!e.noTitle&&!e.hideTitle)flow('title',titleFor(ii),L,WW,poetic?76:68,ii,{color:s.accent,align:poetic?'center':'left',pad:24});
+  if(poetic){line(W/2-35,y,70,s.accent,3);gap(38);}else{line(L,y,105,s.accent,4);gap(40);}
   const visible=e.photos.map((p,j)=>({p,j})).filter(({p})=>!p.hiddenIn?.[flowKey()+'-'+mode]);
-  const renderPhoto=({p,j},n)=>{
-   const local=p[flowKey()]||{},im=getImage(p.src).image,ar=(im.naturalWidth||1)/(im.naturalHeight||1);
-   // Default composition adapts to aspect ratio and alternates position. Explicit user edits win.
-   const width=local.width??(ar<.9?57:n===0?100:74);
-   const align=local.align??(width===100?'center':n%2?'right':'left');
-   const q={...p,[flowKey()]:{...local,width,align}};
-   gap(22);photo(q,j,ii,L,WW);gap(20);
-  };
-  const order=s.chroniclePhotoOrder||'auto';
-  let used=0;
-  if(order==='before')visible.forEach((p,j)=>{renderPhoto(p,j);used++;});
-  else if(order==='auto'&&visible.length){renderPhoto(visible[0],0);used=1;}
-  if(!e.hideBody){
-   const body=e.body||'';
-   // Split only at existing newlines, or sentence boundaries in long unbroken paragraphs.
-   // No text is discarded, shortened, or replaced.
-   const paras=body.split(/\r\n|\n|\r/);
-   const chunks=[];
-   for(const p of paras){
-    if(p.length<=320){chunks.push(p);continue;}
-    const sentences=p.match(/[^。！？；]*[。！？；]+|[^。！？；]+$/gu)||[p];
-    let part='';for(const sentence of sentences){part+=sentence;if(part.length>=220){chunks.push(part);part='';}}if(part)chunks.push(part);
-   }
-   if(!chunks.length)chunks.push('');
-   for(let j=0;j<chunks.length;j++){
-    if(chunks[j]||!body)flow('body',chunks[j],L,WW,Number(s.chronicleBody)||42,ii,{pad:27});
-    else gap(28);
-    if(order==='auto'&&used<visible.length&&j<chunks.length-1&&((j+1)*Math.max(1,visible.length-1)>=used*chunks.length)){renderPhoto(visible[used],used);used++;}
+  // Preserve the actual text; break long paragraphs only at punctuation when possible.
+  const chunks=editorialParagraphs(e.body||'');
+  const total=e.hideBody?0:chunks.length,order=s.chroniclePhotoOrder||'auto',buckets=Array.from({length:total+1},()=>[]);
+  visible.forEach((q,j)=>{
+   const local=q.p[flowKey()]||{};
+   const fallback=order==='before'?0:order==='after'?total:poetic&&visible.length>1?Math.min(total,1+Math.floor(j/2)*Math.max(1,Math.floor(total/2))):Math.round(j*total/Math.max(1,visible.length-1));
+   const at=clamp(Number.isInteger(local.anchor)?local.anchor:fallback,0,total);buckets[at].push(q);
+  });
+  let serial=0;
+  function photoGroup(group,anchor){
+   for(let k=0;k<group.length;k++){
+    const {p,j}=group[k],local=p[flowKey()]||{},im=getImage(p.src).image,ar=(im.naturalWidth||1)/(im.naturalHeight||1);
+    // A deliberately varied rhythm: wide landscapes, narrower portraits, alternating offsets.
+    const width=ar<.88?(poetic?50:55):ar<1.25?(poetic?60:76):(poetic?76:serial%3===0?100:83);
+    const align=width===100?'center':(serial%2?'right':'left');
+    const before=poetic?32:20,after=poetic?58:42;
+    // Pair two uncustomized images at the same anchor, with independent aspect ratios.
+    const next=group[k+1],custom=q=>Object.keys(q.p[flowKey()]||{}).some(key=>!['anchor','tone','view'].includes(key));
+    if(next&&!custom(group[k])&&!custom(next)){
+     const gapX=32,col=(WW-gapX)/2,base=y;gap(before);const top=y;
+     const pair=[group[k],next],heights=[];
+     pair.forEach(({p:pp,j:jj},n)=>{
+      y=top+(poetic&&n===1?90:0);photo(pp,jj,ii,L+n*(col+gapX),col,false,{width:100,align:'center',after:0,anchor});heights.push(y);
+     });
+     y=Math.max(...heights);if(poetic){rect(L+col+10,top+32,12,12,s.accent);rect(L+col+10,top+55,12,2,s.accent);}gap(after);k++;serial+=2;
+    }else{
+     photo(p,j,ii,L,WW,false,{width,align,before,after,anchor});serial++;
+    }
    }
   }
-  while(used<visible.length){renderPhoto(visible[used],used);used++;}
+  photoGroup(buckets[0],0);
+  if(!e.hideBody){
+   for(let j=0;j<chunks.length;j++){
+    const text=chunks[j];
+    if(text||!e.body){
+     if(j===0&&chunks.length>1&&!poetic){const start=y;flow('body',text,BX+28,BW-28,Number(s.chronicleBody)||38,ii,{color:s.accent,pad:26});rect(BX,start,4,Math.max(24,y-start-26),s.accent);}else flow('body',text,BX,BW,Number(s.chronicleBody)||38,ii,{pad:poetic?34:25});
+    }else gap(25);
+    photoGroup(buckets[j+1],j+1);
+   }
+  }
   for(const [j,note] of (e.notes||[]).entries()){
    if(!note.text)continue;
-   const start=y,z=31,ff=noteFace(f,note,flowKey()).body,ls=chronicleLines(note.text,WW-76,z,ff,false),h=ls.length*z*1.6+64;
-   rect(L,y,WW,h,s.chroniclePaper||'#e9edf1');rect(L,y,4,h,s.accent);
-   ls.forEach((l,k)=>txt(l,L+38,y+30+k*z*1.6,z,ff,s.accent));
-   if(editing)hits.push({kind:'note',i:ii,note:j,a:area(L,start,WW,h)});
-   gap(h+36);
+   const start=y,z=32,ff=noteFace(f,note,flowKey()).body,ls=chronicleLines(note.text,BW-70,z,ff,false),h=ls.length*z*1.6+64;
+   if(poetic){line(BX+BW*.35,y,BW*.3,s.accent,2);}else{rect(BX,y,BW,h,s.chroniclePaper||'#e9edf1');rect(BX,y,5,h,s.accent);}
+   ls.forEach((l,k)=>txt(l,poetic?BX+BW/2:BX+35,y+30+k*z*1.6,z,ff,s.accent,false,poetic?'center':'left'));
+   if(editing)hits.push({kind:'note',i:ii,note:j,a:area(BX,start,BW,h)});
+   gap(h+44);
   }
-  gap(58);
+  gap(poetic?76:58);
  }
 
  if(mode==='cover')(editorial?editorialCover:cover)();
@@ -167,10 +201,14 @@ function chroniclePhotoDialog(hit){
  dialog('图片自动排版','<p class="muted">按原图宽高比重算图框，后续正文自动下移。</p><label>图片宽度（占内容栏 %）<input id="ch-pw" type="number" min="15" max="100" value="'+(r.width||100)+'"></label><label>对齐<select id="ch-pa">'+options([['left','左'],['center','居中'],['right','右']],r.align||'center')+'</select></label>','应用',()=>{p[flowKey()]={width:clamp(Number($('ch-pw').value)||100,15,100),align:$('ch-pa').value};commit();});
 }
 function chronicleControls(){
- const panel=$('chronicle-controls');panel.hidden=!isFlowTemplate();if(panel.hidden)return;panel.querySelector('h2').textContent=templateLabel(state.template)+' · 排版设置';const s=chronicleStyle();$('ch-photo-order').querySelector('[value=auto]').disabled=state.template!=='editorial';
+ const panel=$('chronicle-controls');panel.hidden=!isFlowTemplate();if(panel.hidden)return;panel.querySelector('h2').textContent=templateLabel(state.template)+' · 排版设置';const s=chronicleStyle();$('ch-variant-row').hidden=state.template!=='editorial';$('ch-variant').value=s.editorialVariant||'reading';$('ch-photo-order').querySelector('[value=auto]').disabled=state.template!=='editorial';
  for(const [id,k,v] of [['ch-heading','chronicleHeading',88],['ch-body','chronicleBody',34],['ch-line','chronicleLeading',1.65],['ch-alignment','chronicleAlign','left'],['ch-photo-order','chroniclePhotoOrder','after'],['ch-paper','chroniclePaper','#fff9f6']])$(id).value=s[k]??v;
 }
 for(const [id,k] of [['ch-heading','chronicleHeading'],['ch-body','chronicleBody'],['ch-line','chronicleLeading'],['ch-alignment','chronicleAlign'],['ch-photo-order','chroniclePhotoOrder'],['ch-paper','chroniclePaper']])$(id).onchange=e=>styling({[k]:e.target.type==='number'?Number(e.target.value):e.target.value});
+$('ch-variant').onchange=e=>{
+ const poetic=e.target.value==='poetic';
+ styling({editorialVariant:e.target.value,background:poetic?'#fbf7f4':'#faf9f6',ink:poetic?'#493b48':'#303b45',accent:poetic?'#a45b70':'#3e7095',chroniclePaper:poetic?'#f1e5eb':'#e8eef3'});
+};
 for(const [name,bg,ink,accent,paper] of chronicleThemes){const b=document.createElement('button');b.type='button';b.innerHTML='<i style="background:'+accent+'"></i>'+name;b.onclick=()=>styling({background:bg,ink,accent,chroniclePaper:paper,pair:-1,autoInk:false});$('chronicle-themes').append(b);}
 function chronicleExportDialog(){
  const mode=view,ii=index,preview=sampleFor('long'),ids=order().filter(j=>entryHasContent(state.entries[j]));
@@ -192,7 +230,7 @@ function chronicleExportDialog(){
    const xml=['<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="'+Math.round(plan.h*1440/W)+'" viewBox="0 0 '+W+' '+plan.h+'" xml:space="preserve">','<rect width="'+W+'" height="'+plan.h+'" fill="'+esc(plan.bg)+'"/>'];
    for(const o of plan.ops){if(o.kind==='rect')xml.push(`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${esc(o.color)}"/>`);else if(o.kind==='text')xml.push(`<text x="${o.x}" y="${o.y}" dominant-baseline="text-before-edge" font-family="${esc(o.ff)}" font-size="${o.size}" font-weight="${o.bold?700:400}" fill="${esc(o.color)}" text-anchor="${o.align==='center'?'middle':o.align==='right'?'end':'start'}">${esc(o.t)}</text>`);else if(o.kind==='note'){const a=o.a,z=25,ff=noteFace(face(flowKey()),o.note,flowKey()).body;chronicleLines(o.note.text,a.w,z,ff,false).forEach((l,j)=>xml.push(`<text x="${a.x}" y="${a.y+j*z*1.55}" dominant-baseline="text-before-edge" font-family="${esc(ff)}" font-size="${z}" fill="${esc(chronicleStyle().ink)}">${esc(l)}</text>`));}else if(o.kind==='photo'){const a=o.a,c=canvas(Math.max(1,Math.ceil(a.w)),Math.max(1,Math.ceil(a.h))),g=c.getContext('2d');g.translate(-a.x,-a.y);if(o.kind==='photo')drawPhoto(g,o.p,a,face(flowKey()),flowKey(),false);else horizontal(g,o.note.text,a,noteFace(face(flowKey()),o.note),{size:25});xml.push(`<image x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" href="${c.toDataURL('image/png')}"/>`);}}
    for(const p of freeLayers('long',ii,flowKey())){const a=freeLayerArea(p,W,plan.h),c=canvas(Math.ceil(a.w),Math.ceil(a.h)),g=c.getContext('2d');g.translate(-a.x,-a.y);if(p.frame&&p.frame!=='auto')collageFrame(g,p,a,face(flowKey()),'plain',0,'');else drawPhoto(g,p,a,face(flowKey()),flowKey(),false);xml.push(`<image x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" href="${c.toDataURL('image/png')}"/>`);}
-   if((state.textfallLayers?.[textfallKey('long',ii)]||[]).length)throw Error('当前含文字掉落图层，请用可编辑文集 HTML 或 PNG 完整导出；长刊 SVG 暂不支持该图层。');
+   xml.splice(1,0,'<defs><style>'+textfallXml(textfallFontCss(Object.values(state.fonts||{})))+'</style></defs>');xml.push(textfallSvgGroup(textfallBoardObjects('long',ii),textfallArt));
    xml.push('</svg>');setExportLink(new Blob([xml.join('\n')],{type:'image/svg+xml;charset=utf-8'}),name+'-可编辑长图.svg');
   }$('dialog-status').textContent='文件已生成。';return false;
  });
