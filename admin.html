@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>岁末手帖 · 后台</title>
+<style>
+:root{--ink:#263f32;--muted:#687568;--line:#d9dfd4;--paper:#fbfaf4;--bg:#eef1e9;--green:#294536;--red:#a0443d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:18px max(20px,calc((100vw - 1180px)/2));background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,h3,p{margin-top:0}
+h1{font:26px Georgia,"Songti SC",serif;margin:0}
+header small,.muted{color:var(--muted)}
+main{max-width:1180px;margin:22px auto;padding:0 18px 50px}
+button,input{font:inherit}
+button{border:1px solid #b8c5b5;border-radius:7px;padding:8px 12px;background:#fffef8;color:var(--ink);cursor:pointer}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+button.danger{color:var(--red);border-color:#d8aaa6}
+button:disabled{opacity:.5;cursor:default}
+input{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px;background:white;color:var(--ink)}
+label{display:grid;gap:5px;font-size:13px;color:#536251}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat strong{display:block;font:26px Georgia,serif;margin-top:6px}
+.panel{margin:14px 0}
+.panel h2{font-size:18px;margin-bottom:12px}
+.formrow{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:end}
+.formrow.inv{grid-template-columns:1.3fr .8fr auto}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;background:#f5f5ee}
+.pill{display:inline-block;border-radius:30px;padding:2px 8px;background:#e8eee3;font-size:12px}
+.pill.red{background:#f7e6e3;color:#8d342e}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.error{color:var(--red);min-height:22px;margin:8px 0 0}
+.notice{background:#f1f5eb;border:1px solid #d5dfcb;border-radius:8px;padding:12px;margin:12px 0}
+.codebox{font:600 19px ui-monospace,monospace;letter-spacing:1px;word-break:break-all;background:#fff;border:1px dashed #a7b49e;padding:12px;border-radius:8px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.legal{max-width:1180px;margin:0 auto;padding:9px 18px;background:#f1f3ec;border-bottom:1px solid #d9dfd4;color:#596756;text-align:center;font-size:12px}
+#login{max-width:430px;margin:9vh auto;background:var(--paper);border:1px solid var(--line);padding:30px;border-radius:12px;box-shadow:0 12px 35px #263f3210}
+#login h1{margin:10px 0 6px}
+#login form{display:grid;gap:14px;margin-top:24px}
+#app[hidden],#login[hidden]{display:none}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formrow,.formrow.inv{grid-template-columns:1fr 1fr}.formrow button,.formrow.inv button{grid-column:1/-1}header{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div><small>岁末手帖 / PERSONAL EDITION</small><h1>管理后台</h1></div>
+ <div class="top-actions"><a href="/" style="color:#294536">返回工作台</a><button id="logout" hidden>退出后台</button></div>
+</header>
+<div class="legal">非商业使用声明：本工具仅供个人学习、记录与非商业创作使用，禁止用于商业销售、收费服务、商业推广或其他营利性用途。</div>
+
+<section id="login">
+ <small>ADMINISTRATION</small><h1>管理员登录</h1>
+ <p class="muted">使用你在 Cloudflare Pages 设置的管理员账号和密码。</p>
+ <form id="loginForm">
+  <label>管理员账号<input id="adminUser" value="admin" autocomplete="username" required></label>
+  <label>管理员密码<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+  <button class="primary" type="submit">登录后台</button>
+ </form>
+ <p id="loginError" class="error"></p>
+</section>
+
+<main id="app" hidden>
+ <div class="grid" id="stats"></div>
+
+ <section class="panel">
+  <h2>QQ 白名单</h2>
+  <p class="muted">加入白名单的 QQ，首次注册时不需要邀请码。这里只保存 QQ 号码，不收集备注或其他个人资料。</p>
+  <form id="whitelistForm" class="formrow">
+   <label>QQ 号码<input id="whiteQQ" inputmode="numeric" pattern="[0-9]{5,12}" placeholder="5–12 位数字" required></label>
+   <button class="primary" type="submit">加入白名单</button>
+  </form>
+  <div class="tablewrap"><table><thead><tr><th>QQ</th><th>加入时间</th><th>操作</th></tr></thead><tbody id="whitelistRows"></tbody></table></div>
+ </section>
+
+ <section class="panel">
+  <h2>全员共享邀请码</h2>
+  <p class="muted">所有不在 QQ 白名单中的新用户，都使用同一个邀请码注册；不限使用人数，不按人生成独立码。每次生成新码会自动撤销旧码。有效天数填 0 表示永不过期。</p>
+  <form id="inviteForm" class="formrow inv">
+   <label>有效天数<input id="inviteDays" type="number" min="0" max="3650" value="0" required></label>
+   <label>说明<input id="inviteLabel" value="全员共享邀请码" disabled></label>
+   <button class="primary" type="submit">生成 / 更换共享邀请码</button>
+  </form>
+  <div id="newInvite" class="notice" hidden>
+   <b>新共享邀请码（请立即复制保存）</b>
+   <div id="newInviteCode" class="codebox"></div>
+   <button id="copyInvite" type="button" style="margin-top:8px">复制邀请码</button>
+  </div>
+  <div id="inviteStatus" class="notice" hidden></div>
+  <div class="actions"><button id="revokeInvite" class="danger" type="button">撤销当前共享邀请码</button></div>
+ </section>
+
+ <section class="panel">
+  <h2>用户管理</h2>
+  <p class="muted">这里只查看 QQ 账号和状态，可暂停或恢复账号。用户忘记密码时，使用自己保存的自助恢复码重置，不需要管理员处理。</p>
+  <div class="tablewrap"><table><thead><tr><th>QQ</th><th>状态</th><th>白名单</th><th>注册时间</th><th>最近登录</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div>
+ </section>
+
+ <section class="panel">
+  <h2>最近活动</h2>
+  <div class="tablewrap"><table><thead><tr><th>时间</th><th>QQ / 管理员</th><th>事件</th><th>结果</th><th>说明</th></tr></thead><tbody id="logRows"></tbody></table></div>
+ </section>
+
+ <p class="muted">隐私说明：仅保存 QQ 账号标识、加盐密码哈希、自助恢复码哈希和必要的短期安全记录；不收集姓名、手机号、邮箱或白名单备注，不保存用户文章、照片或作品档案。设备互传仅临时使用配对信令（含网络连接信息）；文集内容仍由用户设备保存。</p>
+ <p class="muted">QQ 号码仅作为岁末手帖账号标识；用户设置的是岁末手帖密码，不是腾讯 QQ 密码。忘记密码需先由管理员核实身份，再生成一次性找回码。</p>
+ <p id="appError" class="error"></p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+async function api(path,method="GET",body=null){
+ const options={method,credentials:"same-origin",headers:{}};
+ if(body!==null){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body);}
+ const response=await fetch(path,options);
+ const data=await response.json().catch(()=>({error:"服务器响应格式错误"}));
+ if(!response.ok)throw new Error(data.error||"请求失败");
+ return data;
+}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function date(value){if(!value)return "—";const d=new Date(Number(value)*1000);return isNaN(d)? "—":d.toLocaleString();}
+function showApp(){$("login").hidden=true;$("app").hidden=false;$("logout").hidden=false;}
+function showLogin(){$("login").hidden=false;$("app").hidden=true;$("logout").hidden=true;}
+
+async function load(){
+ const data=await api("/api/admin/overview");
+ showApp();
+
+ $("stats").innerHTML=[
+  ["注册用户",data.stats.users],
+  ["正常账号",data.stats.active],
+  ["白名单 QQ",data.stats.whitelist],
+  ["共享邀请码",data.stats.inviteActive?"有效":"未设置"]
+ ].map(([label,value])=>`<div class="stat"><span class="muted">${label}</span><strong>${value}</strong></div>`).join("");
+
+ $("whitelistRows").innerHTML=(data.whitelist||[]).map(row=>
+  `<tr><td>${esc(row.qq)}</td><td>${date(row.added_at)}</td><td><button class="danger" data-remove-white="${esc(row.qq)}">移出白名单</button></td></tr>`
+ ).join("")||'<tr><td colspan="3">暂无白名单成员</td></tr>';
+
+ const invite=data.invite;
+ if(invite?.active){
+  const expired=invite.expires_at && Number(invite.expires_at)<=Date.now()/1000;
+  $("inviteStatus").hidden=false;
+  $("inviteStatus").innerHTML=`<b>当前共享邀请码：${esc(invite.preview||"已设置")}</b><br>注册使用次数：${Number(invite.used_count||0)} 人<br>有效期：${invite.expires_at?date(invite.expires_at):"永不过期"}<br>状态：${expired?"已过期":"有效"}<br><small>完整邀请码只在生成时显示一次；如遗失，生成新码即可替换。</small>`;
+  $("revokeInvite").disabled=expired;
+ }else{
+  $("inviteStatus").hidden=false;
+  $("inviteStatus").textContent="目前没有有效共享邀请码。请生成一个供非白名单用户注册使用。";
+  $("revokeInvite").disabled=true;
+ }
+
+ $("userRows").innerHTML=(data.users||[]).map(user=>
+  `<tr><td>${esc(user.qq)}</td><td><span class="pill ${user.status==="active"?"":"red"}">${user.status==="active"?"正常":"已封禁"}</span></td><td>${user.whitelisted?"是":"否"}</td><td>${date(user.created_at)}</td><td>${date(user.last_login)}</td><td><div class="actions"><button data-user-status="${esc(user.qq)}" data-status="${user.status==="active"?"blocked":"active"}">${user.status==="active"?"封禁":"恢复"}</button></div></td></tr>`
+ ).join("")||'<tr><td colspan="6">暂无注册用户</td></tr>';
+
+ $("logRows").innerHTML=(data.logs||[]).map(row=>
+  `<tr><td>${date(row.created_at)}</td><td>${esc(row.qq||"—")}</td><td>${esc(row.event)}</td><td><span class="pill ${row.success?"":"red"}">${row.success?"成功":"失败"}</span></td><td>${esc(row.detail)}</td></tr>`
+ ).join("")||'<tr><td colspan="5">暂无活动记录</td></tr>';
+
+ $("appError").textContent="";
+}
+
+$("loginForm").onsubmit=async event=>{
+ event.preventDefault();
+ const button=event.target.querySelector("button");
+ button.disabled=true;$("loginError").textContent="";
+ try{
+  await api("/api/admin/login","POST",{username:$("adminUser").value.trim(),password:$("adminPassword").value});
+  $("adminPassword").value="";
+  await load();
+ }catch(error){$("loginError").textContent=error.message;}
+ finally{button.disabled=false;}
+};
+
+$("whitelistForm").onsubmit=async event=>{
+ event.preventDefault();
+ try{
+  await api("/api/admin/whitelist/add","POST",{qq:$("whiteQQ").value.trim()});
+  $("whiteQQ").value="";
+  await load();
+ }catch(error){$("appError").textContent=error.message;}
+};
+
+$("inviteForm").onsubmit=async event=>{
+ event.preventDefault();
+ try{
+  const result=await api("/api/admin/invite/rotate","POST",{expires_days:Number($("inviteDays").value)});
+  $("newInvite").hidden=false;
+  $("newInviteCode").textContent=result.code;
+  $("copyInvite").onclick=async()=>{
+   try{await navigator.clipboard.writeText(result.code);$("copyInvite").textContent="已复制";}
+   catch{$("copyInvite").textContent="请手动复制上方邀请码";}
+  };
+  await load();
+ }catch(error){$("appError").textContent=error.message;}
+};
+
+$("revokeInvite").onclick=async()=>{
+ if(!confirm("确定撤销当前共享邀请码吗？撤销后旧码将无法再注册。"))return;
+ try{await api("/api/admin/invite/revoke","POST",{});$("newInvite").hidden=true;await load();}
+ catch(error){$("appError").textContent=error.message;}
+};
+
+$("app").addEventListener("click",async event=>{
+ const remove=event.target.closest("[data-remove-white]");
+ const status=event.target.closest("[data-user-status]");
+ try{
+  if(remove){
+   if(!confirm("确定将 "+remove.dataset.removeWhite+" 移出白名单？"))return;
+   await api("/api/admin/whitelist/remove","POST",{qq:remove.dataset.removeWhite});
+  }else if(status){
+   await api("/api/admin/users/status","POST",{qq:status.dataset.userStatus,status:status.dataset.status});
+  }else return;
+  await load();
+ }catch(error){$("appError").textContent=error.message;}
+});
+
+$("logout").onclick=async()=>{
+ try{await api("/api/logout","POST",{});}finally{showLogin();}
+};
+
+(async()=>{
+ try{await load();}
+ catch(error){showLogin();if(!/未登录/.test(error.message))$("loginError").textContent=error.message;}
+})();
+</script>
+</body>
+</html>
